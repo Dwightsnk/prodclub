@@ -62,7 +62,7 @@
 4. **切换节点协议与地区**：
    部分节点的流式连接会被中间链路中断或触发 Cloudflare 拦截，更换一条延迟稳、支持长连接的节点重试。
 5. **检查 OpenAI 官方服务状态**：
-   如果同一时间网页端也在报错，先去 [status.openai.com](https://status.openai.com/) 确认是否是 OpenAI 官方接口抖动。
+   如果同一时间网页端也在报错，先去 [status.openai.com](https://status.openai.com/) 或 [AI PASS 官方动态页（含实时状态条）](https://prodclub.party/updates/?utm_source=github&utm_medium=docs) 确认是否是 OpenAI 官方接口抖动。
 
 ---
 

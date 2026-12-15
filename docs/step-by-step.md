@@ -9,7 +9,7 @@
 在付款前，先花 10 秒核对你的账号状态（也可用本地离线工具 [`../tools/plan-calculator.html`](../tools/plan-calculator.html) 切换至「自检器」一键判断）：
 
 ### 可以直接开通
-- **当前无有效订阅的免费个人账号**：Plus / Pro 5x / Pro 20x / Pro 50x 均可，支付宝与 USDT 均支持；
+- **当前无有效订阅的免费个人账号**：Plus / Pro 10x / Pro 20x / Pro 50x 均可，支付宝与 USDT 均支持；
 - **菲区有效 Plus 想直接升级 Pro**：无需等到期，选择**支付宝**付款可直接覆盖升级，开通完成后凭订单号联系平台客服退还 Plus 剩余差价（之前不是在 ProdClub 买的菲区 Plus 也适用，以页面买家须知为准）。
 
 ### 暂时不能直接开通
@@ -29,7 +29,7 @@
 
 ### 第 1 步：核对优惠码与实时报价，选择档位
 
-通过优惠入口确认页面已带入优惠码 **`E6Q49F`**，核对最新人民币参考价（当前快照 Plus `¥126.88` / Pro 5x `¥683.90` / Pro 20x `¥1,109` / Pro 50x `¥3,449` / Codex 接码 `¥16.50`）与「可开发票」标记：
+通过优惠入口确认页面已带入优惠码 **`E6Q49F`**，核对最新人民币参考价（当前快照 Plus `¥126.88` / Pro 10x `¥683.90` / Pro 20x `¥1,109` / Pro 50x `¥3,449` / Codex 接码长效 `¥26.88`·短效 `¥16.50`）与「可开发票」标记：
 
 ![Step 1 选档位与核对优惠码](../assets/step-1-plans.png)
 
@@ -89,3 +89,5 @@
 - [ProdClub 是什么？代充怎么用与靠谱吗](https://prodclub.party/guides/what-is-prodclub/?utm_source=github&utm_medium=docs)
 - [ProdClub 邀请码 E6Q49F 怎么用？步骤与下单核对](https://prodclub.party/guides/prodclub-code/?utm_source=github&utm_medium=docs)
 - [ChatGPT Session 是什么？怎么获取与安全提交](https://prodclub.party/guides/session-safety/?utm_source=github&utm_medium=docs)
+- [ChatGPT Plus 怎么升级 Pro？菲区覆盖升级与退差价说明](https://prodclub.party/guides/chatgpt-plus-to-pro/?utm_source=github&utm_medium=docs)
+- [ChatGPT 订阅可以开发票吗？企业报销与 5% 税点说明](https://prodclub.party/guides/chatgpt-invoice/?utm_source=github&utm_medium=docs)

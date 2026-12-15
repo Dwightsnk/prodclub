@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # codex-doctor.sh v2.0 — Read-only local diagnostic tool for Codex CLI & ChatGPT (macOS / Linux)
-# License: MIT | Repo: https://github.com/Dwightsnk/prodclub-guide
+# License: MIT | Repo: https://github.com/Dwightsnk/prodclub
 # Privacy: Strictly read-only. Never reads, prints, or uploads passwords, API keys, or Sessions.
 #          Output hides your raw public IP so logs are safe to share in Issues.
 

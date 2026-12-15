@@ -9,14 +9,14 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/价格快照核对-2026--12--09-0f766e?style=flat-square" alt="价格核对日期" />
+  <img src="https://img.shields.io/badge/价格快照核对-2026--12--15-0f766e?style=flat-square" alt="价格核对日期" />
   <img src="https://img.shields.io/badge/ChatGPT_Plus-¥126.88%2F月-2563eb?style=flat-square" alt="ChatGPT Plus 参考价" />
-  <img src="https://img.shields.io/badge/Codex_+1_接码-¥16.50%2F份-059669?style=flat-square" alt="Codex 接码参考价" />
+  <img src="https://img.shields.io/badge/Codex_+1_接码-长效¥26.88_%2F_短效¥16.50-059669?style=flat-square" alt="Codex 接码参考价" />
   <img src="https://img.shields.io/badge/License-MIT-475569?style=flat-square" alt="MIT License" />
 </p>
 
 <p align="center">
-  <a href="#一最新全档位参考价格核对于-2026-12-09"><strong>最新价格表</strong></a> ·
+  <a href="#一最新全档位参考价格核对于-2026-12-15"><strong>最新价格表</strong></a> ·
   <a href="#二12-秒看懂免卡密直充全流程"><strong>动图教程</strong></a> ·
   <a href="#三3-秒判断我的账号能不能充"><strong>可充自检</strong></a> ·
   <a href="#四跨平台开源工具箱macos--linux--windows"><strong>排错脚本</strong></a> ·
@@ -25,7 +25,7 @@
   <a href="https://prodclub.ai/r/E6Q49F"><strong>实时报价（E6Q49F）</strong></a>
 </p>
 
-> **3 秒速览（TL;DR）**：ProdClub 支持国内用户通过**支付宝 / USDT** 将 ChatGPT Plus / Pro（5x·100 档 / 20x·200 档 / 50x·500 档）**直接开通到自己的个人账号**——免卡密（CDK）兑换、不换号、不交密码、服务费 `¥0`、30 天售后、未开通前可自助原路退款。常用可复用优惠码：**`E6Q49F`**（核对日 Plus `¥126.88/月`、Codex 美国 `+1` 接码 `¥16.50/份`）。本仓库同时开源 **macOS / Linux / Windows 跨平台 Codex 排错脚本**与**选型计算器**。
+> **3 秒速览（TL;DR）**：ProdClub 支持国内用户通过**支付宝 / USDT** 将 ChatGPT Plus / Pro（10x·100 档 / 20x·200 档 / 50x·500 档）**直接开通到自己的个人账号**——免卡密（CDK）兑换、不换号、不交密码、服务费 `¥0`、30 天售后、未开通前可自助原路退款。常用可复用优惠码：**`E6Q49F`**（核对日 Plus `¥126.88/月`、Codex 美国 `+1` 接码长效 `¥26.88` / 短效 `¥16.50`，按大厅在售规格为准）。本仓库同时开源 **macOS / Linux / Windows 跨平台 Codex 排错脚本**与**选型计算器**。
 
 ---
 
@@ -33,24 +33,25 @@
 
 | 模块 | 解决什么问题 | 零门槛入口 / 源码 |
 | :--- | :--- | :--- |
-| **最新价表与 Pro 选型** | 覆盖 Plus、Pro 5x（Pro 100）/ 20x（Pro 200）/ 50x（Pro 500）与 Codex `+1` 接码核对快照 | [在线计算器](https://prodclub.party/resources/plan-calculator/?utm_source=github&utm_medium=readme) · [`tools/plan-calculator.html`](tools/plan-calculator.html) |
+| **最新价表与 Pro 选型** | 覆盖 Plus、Pro 10x（Pro 100）/ 20x（Pro 200）/ 50x（Pro 500）与 Codex `+1` 长效/短效接码核对快照 | [在线计算器](https://prodclub.party/resources/plan-calculator/?utm_source=github&utm_medium=readme) · [`tools/plan-calculator.html`](tools/plan-calculator.html) |
 | **Codex 跨平台自检脚本** | 一键排查**出口 IP 时区偏差（防降智）**、**残留中转站 `OPENAI_BASE_URL`**、**TUN 虚拟网卡（5 次重连）**与三端点延迟 | macOS/Linux：[`codex-doctor.sh`](tools/codex-doctor.sh) · Win：[`codex-doctor.ps1`](tools/codex-doctor.ps1) |
 | **Codex CLI 开箱配置包** | 官方订阅直连 `config.toml` 与项目级 `AGENTS.md` 规范模板，外加 SSH `--device-auth` 登录速查 | [`codex-starter/`](codex-starter/) |
 | **全生命周期中文百科** | 免卡密图文、Session 正误对照、新号养号防降智、5 次重连排查、取消自动续费与 20 问 FAQ | [`docs/`](#六完整文档目录与深度阅读) |
 
 ---
 
-## 一、最新全档位参考价格（核对于 2026-12-09）
+## 一、最新全档位参考价格（核对于 2026-12-15）
 
-以下为使用优惠码 **`E6Q49F`** 时的参考价快照，平台服务费 `¥0`，支持**支付宝人民币付款**（部分档位支持 USDT）。实际结算金额与售后条款以 [ProdClub 结算页（E6Q49F）](https://prodclub.ai/r/E6Q49F) 实时显示为准；历史调价记录见 [`CHANGELOG.md`](CHANGELOG.md)。
+以下为使用优惠码 **`E6Q49F`** 时的参考价快照，平台服务费 `¥0`，支持**支付宝人民币付款**（部分档位支持 USDT）。实际结算金额、接码在售规格与售后条款以 [ProdClub 结算页（E6Q49F）](https://prodclub.ai/r/E6Q49F) 实时显示为准；历史记录见 [`CHANGELOG.md`](CHANGELOG.md)。
 
-| 服务档位（含常见口语别名） | 官方标价 | 优惠参考价 | 折合日均 | 5 小时短窗口限额 | 典型适用人群 |
+| 服务档位（含常见口语别名） | 官方标价 | 优惠参考价 | 折合日均 / 周期 | 5 小时短窗口限额 | 典型适用人群 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **ChatGPT Plus** | $20 / 月 | **¥126.88 / 月** | 约 ¥4.2 | 有（密集使用可能暂停） | 日常问答、写作学习、轻中度 Codex 辅助 |
-| **ChatGPT Pro 5x**（Pro 100） | $100 / 月 | **¥683.90 / 月** | 约 ¥22.8 | **无 5 小时限额** | 90% 重度个人开发者与研究者的甜蜜点（5x 周额度） |
-| **ChatGPT Pro 20x**（Pro 200） | $200 / 月 | **¥1,109 / 月** | 约 ¥37.0 | **无 5 小时限额** | 全天候多仓库 Codex 主力（**单位额度性价比最高**） |
-| **ChatGPT Pro 50x**（Pro 500） | $500 / 月 | **¥3,449 / 月** | 约 ¥115.0 | **无 5 小时限额** | 极限高并发个人生产力与大规模自动化任务 |
-| **Codex 美国 +1 接码** | — | **¥16.50 / 份** | 21–30 天 | — | 仅用于 Codex 登录触发美国手机短信验证（不含订阅） |
+| **ChatGPT Plus** | $20 / 月 | **¥126.88 / 月** | 约 ¥4.2 / 天 | 有（密集使用可能暂停） | 日常问答、写作学习、轻中度 Codex 辅助 |
+| **ChatGPT Pro 10x**（Pro 100，原 5x 升级） | $100 / 月 | **¥683.90 / 月** | 约 ¥22.8 / 天 | **无 5 小时限额** | 90% 重度个人开发者与研究者的甜蜜点（10x 周额度） |
+| **ChatGPT Pro 20x**（Pro 200） | $200 / 月 | **¥1,109 / 月** | 约 ¥37.0 / 天 | **无 5 小时限额** | 全天候多仓库 Codex 主力（**单位额度性价比最高**） |
+| **ChatGPT Pro 50x**（Pro 500） | $500 / 月 | **¥3,449 / 月** | 约 ¥115.0 / 天 | **无 5 小时限额** | 极限高并发个人生产力与大规模自动化任务 |
+| **Codex 美国 +1 长效接码** | — | **¥26.88 / 份** | 21–30 天反复收码 | — | 仅用于 Codex 短信验证（不含订阅）；与短效按供应切换 |
+| **Codex 美国 +1 短效接码** | — | **¥16.50 / 份** | 单次 / 短时收码 | — | 仅用于当次验证；大厅通常同一时间仅上架长效或短效之一 |
 
 > 不确定选哪一档？无需下载，直接打开 [**在线选型计算器 & 账号可充自检器**](https://prodclub.party/resources/plan-calculator/?utm_source=github&utm_medium=readme)（开源离线源码见 [`tools/plan-calculator.html`](tools/plan-calculator.html)）；深度对比见 [`docs/plans.md`](docs/plans.md)。
 
@@ -150,12 +151,12 @@ flowchart TD
 
 ```bash
 # 方式 1：clone 完整仓库运行（支持 --ip-check / --offline）
-git clone https://github.com/Dwightsnk/prodclub-guide.git
-cd prodclub-guide
+git clone https://github.com/Dwightsnk/prodclub.git
+cd prodclub
 bash tools/codex-doctor.sh --ip-check
 
 # 方式 2：仅下载单文件（建议先查看源码再运行）
-curl -fsSL https://raw.githubusercontent.com/Dwightsnk/prodclub-guide/main/tools/codex-doctor.sh -o codex-doctor.sh
+curl -fsSL https://raw.githubusercontent.com/Dwightsnk/prodclub/main/tools/codex-doctor.sh -o codex-doctor.sh
 bash codex-doctor.sh --offline
 ```
 
@@ -204,7 +205,7 @@ powershell -ExecutionPolicy Bypass -File tools\codex-doctor.ps1 -Offline
 <details>
 <summary><strong>5. 买了 ChatGPT Plus / Pro，用 Codex CLI 还需要另充 OpenAI API 余额吗？</strong></summary>
 
-**不需要。** 在官方 Codex CLI 中选择 `Sign in with ChatGPT` 登录，直接消耗 Plus / Pro 订阅内自带的 Codex 额度；只有你自己开发程序调用 API Key 时才走独立的按 Token 计费账单。安装、清中转站配置与美国 `+1` 接码（`¥16.50`）详见 [`docs/codex-cli.md`](docs/codex-cli.md)。
+**不需要。** 在官方 Codex CLI 中选择 `Sign in with ChatGPT` 登录，直接消耗 Plus / Pro 订阅内自带的 Codex 额度；只有你自己开发程序调用 API Key 时才走独立的按 Token 计费账单。安装、清中转站配置与美国 `+1` 接码（长效 `¥26.88` / 短效 `¥16.50`，按在售规格为准）详见 [`docs/codex-cli.md`](docs/codex-cli.md)。
 </details>
 
 <details>
@@ -221,19 +222,19 @@ powershell -ExecutionPolicy Bypass -File tools\codex-doctor.ps1 -Offline
 ## 六、完整文档目录与深度阅读
 
 ### 本仓库文档（`docs/`）
-- [`docs/plans.md`](docs/plans.md) — Plus 与 Pro 5x（Pro 100）/ 20x（Pro 200）/ 50x（Pro 500）深度选购、代充 vs 成品号 vs 合租、API 计费区别
+- [`docs/plans.md`](docs/plans.md) — Plus 与 Pro 10x（Pro 100）/ 20x（Pro 200）/ 50x（Pro 500）深度选购、代充 vs 成品号 vs 合租、API 计费区别
 - [`docs/step-by-step.md`](docs/step-by-step.md) — 免卡密直充 5 步保姆级教程、Session 正误对照、可充账号边界、退款与开票说明
 - [`docs/troubleshooting.md`](docs/troubleshooting.md) — 新号养号防降智、Codex `Reconnecting 5/5` 排错与信用卡被拒原因
-- [`docs/codex-cli.md`](docs/codex-cli.md) — Codex CLI 全平台安装、订阅直连、`¥16.50` 美国接码、限额机制与 vs Claude Code 对比
+- [`docs/codex-cli.md`](docs/codex-cli.md) — Codex CLI 全平台安装、订阅直连、美国 `+1` 长效/短效接码、限额机制与 vs Claude Code 对比
 - [`docs/safety-and-renew.md`](docs/safety-and-renew.md) — 封号真相、Session 安全加固、网页 / App Store / Google Play 取消自动续费指南
 - [`docs/faq.md`](docs/faq.md) — 20 条全量高频答疑速查
 - [`CHANGELOG.md`](CHANGELOG.md) — 价格快照变动与工具迭代日志
 
 ### 在线深度专题与工具（AI PASS · `prodclub.party`）
-- [首页与 1:1 交互购买演示](https://prodclub.party/?utm_source=github&utm_medium=readme) · [**在线档位计算器 & 可充自检器**](https://prodclub.party/resources/plan-calculator/?utm_source=github&utm_medium=readme)
-- [ChatGPT Pro 5x、20x、50x 怎么选](https://prodclub.party/guides/chatgpt-pro-tiers/?utm_source=github&utm_medium=readme) · [Codex CLI vs Claude Code 对比](https://prodclub.party/guides/codex-cli-vs-claude-code/?utm_source=github&utm_medium=readme)
-- [到期续费与取消自动续费](https://prodclub.party/guides/chatgpt-renew/?utm_source=github&utm_medium=readme) · [Codex CLI 安装与登录](https://prodclub.party/guides/codex-cli-setup/?utm_source=github&utm_medium=readme)
-- [Awesome Codex CLI 中文导览](https://prodclub.party/resources/awesome-codex-cli/?utm_source=github&utm_medium=readme) · [更多 AI 技术笔记与资料库](https://prodclub.party/blog/?utm_source=github&utm_medium=readme)
+- [首页与 1:1 交互购买演示](https://prodclub.party/?utm_source=github&utm_medium=readme) · [**在线档位计算器 & 可充自检器**](https://prodclub.party/resources/plan-calculator/?utm_source=github&utm_medium=readme) · [OpenAI & Codex 官方动态（含实时状态条）](https://prodclub.party/updates/?utm_source=github&utm_medium=readme)
+- [ChatGPT Pro 10x、20x、50x 怎么选](https://prodclub.party/guides/chatgpt-pro-tiers/?utm_source=github&utm_medium=readme) · [Plus 升级 Pro 与退差价说明](https://prodclub.party/guides/chatgpt-plus-to-pro/?utm_source=github&utm_medium=readme) · [Codex CLI vs Claude Code 对比](https://prodclub.party/guides/codex-cli-vs-claude-code/?utm_source=github&utm_medium=readme)
+- [2026 国内怎么开通 ChatGPT Plus](https://prodclub.party/guides/china-chatgpt-plus/?utm_source=github&utm_medium=readme) · [到期续费与取消自动续费](https://prodclub.party/guides/chatgpt-renew/?utm_source=github&utm_medium=readme) · [企业报销与 5% 税点开票](https://prodclub.party/guides/chatgpt-invoice/?utm_source=github&utm_medium=readme)
+- [Codex CLI 安装与登录](https://prodclub.party/guides/codex-cli-setup/?utm_source=github&utm_medium=readme) · [Awesome Codex CLI 中文导览](https://prodclub.party/resources/awesome-codex-cli/?utm_source=github&utm_medium=readme) · [更多 AI 技术笔记与资料库](https://prodclub.party/blog/?utm_source=github&utm_medium=readme)
 
 ---
 

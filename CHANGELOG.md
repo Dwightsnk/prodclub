@@ -2,6 +2,16 @@
 
 本文件记录本仓库的参考价快照同步、工具脚本迭代与排错文档更新。所有价格均为核对当日的静态快照，实时金额以 ProdClub 结算页为准。
 
+## [2026-12-15 v2026.12.2] Pro 10x 档位同步、长短效接码规格区分与仓库名更新
+
+### 套餐与规格同步（优惠码 `E6Q49F`，核对于 2026-12-15）
+- **Pro 5x 升级更名为 Pro 10x**：官方 $100 档周额度倍率由 5x 升级为 **10x**（优惠参考价维持 **`¥683.90 / 月`**），同步更新 `README.md`、`docs/` 与离线 [`tools/plan-calculator.html`](tools/plan-calculator.html)（同时修正 10x → 20x 额度倍率对比说明）。
+- **明确区分 Codex 美国 `+1` 接码的长效与短效规格**：长效号（21–30 天反复收码，参考 `¥26.88 / 份`）与短效号（单次/短时，参考 `¥16.50 / 份`）按上游供应切换，大厅通常同一时间仅上架其中一种；修正此前快照将短效参考价与长效 21–30 天周期混写的问题。
+
+### 仓库地址与主站联动
+- 仓库更名为 `Dwightsnk/prodclub`，更新 `README.md` 中的 `git clone` / `curl` 命令与 [`tools/codex-doctor.sh`](tools/codex-doctor.sh) 头部仓库地址。
+- 补充主站 `prodclub.party` 新增的 [官方动态（`/updates/`）](https://prodclub.party/updates/?utm_source=github&utm_medium=changelog) 及国内开通 Plus、Plus 升 Pro 退差价、开发票报销专题入口。
+
 ## [2026-12-09 v2026.12.1] 跨平台排错 v2、循环动图与在线计算器联动
 
 ### 新增与升级
