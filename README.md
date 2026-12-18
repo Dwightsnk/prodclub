@@ -144,14 +144,14 @@ flowchart TD
 
 ## 四、跨平台开源工具箱（macOS / Linux / Windows）
 
-`codex-doctor` v2.0 为**纯本地只读脚本**，**绝不读取或上传任何密码、API Key 原文或 Session**，且默认**隐藏你的真实公网 IP**，诊断结果可直接放心贴进 Issue 求助。
+`codex-doctor` **v2.1** 为**纯本地只读脚本**，**绝不读取或上传任何密码、API Key 原文或 Session**，且默认**隐藏你的真实公网 IPv4 / IPv6**，诊断结果可直接放心贴进 Issue 求助。
 
 ### 检查项目一览
-- **时区一致性（防降智）**：加 `--ip-check` / `-IpCheck` 可自动比对本机系统时区与出口节点真实时区，并给出精准修复命令；
-- **残留中转站环境变量**：扫描当前 Shell / Windows 环境变量及配置文件中的 `OPENAI_BASE_URL`、`OPENAI_API_KEY`；
-- **TUN 虚拟网卡（`Reconnecting 5/5`）**：检测 macOS `utun`、Linux `tun` 或 Windows `Wintun / WireGuard / TUN` 网卡状态；
+- **出口地区 + 时区 + IPv6 泄露检测（防降智）**：加 `--ip-check` / `-IpCheck` 自动核对出口是否落入 OpenAI 不支持地区（如 `CN / HK / MO`）、比对本机与节点时区（支持 `ipinfo.io` / `ipapi.co` / `ifconfig.co` 三源兜底），并顺手排查双栈 IPv6 泄露；
+- **残留中转站环境变量**：扫描当前 Shell / Windows 环境变量及配置文件（含 fish / PowerShell）中的 `OPENAI_BASE_URL`、`OPENAI_API_KEY`；
+- **真实 TUN 虚拟网卡（`Reconnecting 5/5`）**：精准过滤 macOS 系统自带链路本地 `utun0/1/2` 误报，检测真实活跃 IPv4 TUN / Linux `tun` / Windows `Wintun / WireGuard` 状态；
 - **CLI 与安全权限**：检测 `node`、`codex --version`、`~/.codex/config.toml` 自定义覆盖及 `auth.json` 文件权限；
-- **三端点 TLS 延迟**：分别测试 `chatgpt.com`、`auth.openai.com`、`api.openai.com` 连通性与首包延迟（`ms`）。
+- **三端点 TLS 延迟**：分别测试 `chatgpt.com`、`auth.openai.com`、`api.openai.com` 连通性与首包延迟（`ms`），Windows 强制启用 TLS 1.2 兼容老 Win10。
 
 ### macOS / Linux 运行方式
 

@@ -12,6 +12,11 @@
 - **Codex 美国 `+1` 接码**：大厅当前在售短效 **`¥16.50 / 份`**（过期未收码或换号不收费），长效参考 **`¥26.88 / 份`**（按上游供应切换）。
 
 ### 新增与同步
+- **升级跨平台排错脚本 `codex-doctor.sh` & `codex-doctor.ps1` 至 `v2.1.0`**：
+  - 修复 macOS 系统自带链路本地 `utun0/1/2` 导致的 TUN 模式误报，改为校验带活跃 IPv4 地址的 `utun` 接口；
+  - `--ip-check` / `-IpCheck` 新增 OpenAI 不支持地区（如 `CN / HK / MO` 等）`[ACTION]` 标红、`ipinfo.io` → `ipapi.co` → `ifconfig.co` 三源兜底防 429 限流，以及双栈 IPv6 出口泄露检测（全程隐藏真实 IPv4 / IPv6）；
+  - Windows `codex-doctor.ps1` 强制启用 TLS 1.2（修复老 Win10 PowerShell 5.1 误报）、支持全时区 IANA → Windows 时区映射（.NET 6+ 原生映射 + PowerShell 5.1 内置对照表）；`codex-doctor.sh` 补充 `~/.config/fish/config.fish` 环境变量检查；
+- **更换去耦合低维护头图（`assets/banner.png`）**：移除静态图中的硬编码日期与具体金额，改为展示核心覆盖与交易边界矩阵（1920×960 Retina）；
 - **新增个人 `@gmail.com` 直充 Gemini 三档参考价**：Pro `¥169/月`、Ultra 5x `¥859/月`、Ultra 20x `¥1,589/月`，附坦诚准备门槛说明（需清旧 Google 付款资料、电脑插件导 Cookie，步骤比 ChatGPT 繁琐）与主站 4 步准备教程入口；
 - **补充 USDT 通道**：全仓库 USDT 网络说明更新为 `BEP20 / Polygon / TRC20`；
 - **同步离线工具与文档**：更新 `README.md`、`docs/plans.md`、`docs/step-by-step.md`、`docs/codex-cli.md`、`docs/faq.md`（扩充至 21 问）及 [`tools/plan-calculator.html`](tools/plan-calculator.html) 的报价、预算阈值、日均成本与差价测算。

@@ -4,20 +4,21 @@
 
 .DESCRIPTION
     Diagnoses common issues on Windows 10/11 (PowerShell 5.1 & 7+):
-      1. System timezone check (and optional exit-IP timezone check via -IpCheck)
+      1. System timezone, OpenAI unsupported-region check, exit-IP timezone alignment,
+         and IPv6 egress leak detection (-IpCheck, with multi-source fallback)
       2. Leftover third-party relay environment variables (OPENAI_BASE_URL / OPENAI_API_KEY)
-      3. PowerShell proxy & virtual NIC (Wintun / WireGuard / TUN) detection for 'Reconnecting 5/5'
+      3. PowerShell proxy & active virtual NIC (Wintun / WireGuard / TUN) detection for 'Reconnecting 5/5'
       4. Node.js, Codex CLI installation, and ~/.codex/config.toml overrides
-      5. HTTPS TLS handshake & latency check for chatgpt.com, auth.openai.com, api.openai.com
+      5. HTTPS TLS 1.2+ handshake & latency check for chatgpt.com, auth.openai.com, api.openai.com
 
     Privacy: Strictly read-only. Never reads, prints, or uploads passwords, API key values, or Sessions.
-             Raw public IP is never displayed so output is safe to share in GitHub Issues.
+             Raw public IPv4/IPv6 is never displayed so output is safe to share in GitHub Issues.
 
 .PARAMETER Offline
     Skip all network requests (strictly local checks).
 
 .PARAMETER IpCheck
-    Compare local timezone offset against exit IP timezone via ipinfo.io (raw IP stays hidden).
+    Compare local Windows timezone & region against exit IPv4/IPv6 (raw IP stays hidden).
 
 .EXAMPLE
     powershell -ExecutionPolicy Bypass -File tools\codex-doctor.ps1
@@ -32,7 +33,12 @@ param(
 )
 
 $ErrorActionPreference = 'SilentlyContinue'
-$Version = '2.0.0'
+$Version = '2.1.0'
+
+# Ensure TLS 1.2 is enabled on Windows PowerShell 5.1 (older Win10 defaults to TLS 1.0)
+try {
+    [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+} catch {}
 
 $script:PassCount = 0
 $script:WarnCount = 0
@@ -44,29 +50,135 @@ function Write-Action($msg) { $script:ActionCount++; Write-Host '[ACTION] ' -For
 function Write-Info($msg)   { Write-Host '[INFO]   ' -ForegroundColor Cyan   -NoNewline; Write-Host $msg }
 function Write-Title($msg)  { Write-Host "`n== $msg ==" -ForegroundColor White }
 
+$UnsupportedRegions = @('CN', 'HK', 'MO', 'RU', 'BY', 'IR', 'KP', 'SY', 'CU', 'VE')
+
+function Test-UnsupportedRegion([string]$cc) {
+    if ([string]::IsNullOrWhiteSpace($cc)) { return $false }
+    return $UnsupportedRegions -contains $cc.Trim().ToUpperInvariant()
+}
+
+function Convert-IanaToWindowsTz([string]$iana) {
+    if ([string]::IsNullOrWhiteSpace($iana)) { return $null }
+    # .NET 6+ (PowerShell 7+) has built-in IANA -> Windows timezone mapping
+    try {
+        $winId = $null
+        if ([TimeZoneInfo]::TryConvertIanaIdToWindowsId($iana, [ref]$winId)) {
+            return $winId
+        }
+    } catch {}
+
+    # Fallback lookup table for Windows PowerShell 5.1 (.NET Framework 4.x)
+    $map = @{
+        'Asia/Shanghai'       = 'China Standard Time'
+        'Asia/Chongqing'      = 'China Standard Time'
+        'Asia/Hong_Kong'      = 'China Standard Time'
+        'Asia/Macau'          = 'China Standard Time'
+        'Asia/Taipei'         = 'Taipei Standard Time'
+        'Asia/Singapore'      = 'Singapore Standard Time'
+        'Asia/Tokyo'          = 'Tokyo Standard Time'
+        'Asia/Seoul'          = 'Korea Standard Time'
+        'Asia/Manila'         = 'Singapore Standard Time'
+        'America/Los_Angeles' = 'Pacific Standard Time'
+        'America/Vancouver'   = 'Pacific Standard Time'
+        'America/Denver'      = 'Mountain Standard Time'
+        'America/Phoenix'     = 'US Mountain Standard Time'
+        'America/Chicago'     = 'Central Standard Time'
+        'America/New_York'    = 'Eastern Standard Time'
+        'America/Toronto'     = 'Eastern Standard Time'
+        'Europe/London'       = 'GMT Standard Time'
+        'Europe/Dublin'       = 'GMT Standard Time'
+        'Europe/Berlin'       = 'W. Europe Standard Time'
+        'Europe/Amsterdam'    = 'W. Europe Standard Time'
+        'Europe/Zurich'       = 'W. Europe Standard Time'
+        'Europe/Stockholm'    = 'W. Europe Standard Time'
+        'Europe/Paris'        = 'Romance Standard Time'
+        'Europe/Madrid'       = 'Romance Standard Time'
+        'Europe/Warsaw'       = 'Central European Standard Time'
+        'Australia/Sydney'    = 'AUS Eastern Standard Time'
+        'Australia/Melbourne' = 'AUS Eastern Standard Time'
+        'Pacific/Auckland'    = 'New Zealand Standard Time'
+    }
+    if ($map.ContainsKey($iana)) { return $map[$iana] }
+    return $null
+}
+
+function Get-ExitGeo {
+    $providers = @(
+        @{ Name = 'ipinfo.io';   Url = 'https://ipinfo.io/json';   TzKey = 'timezone';  CcKey = 'country' }
+        @{ Name = 'ipapi.co';    Url = 'https://ipapi.co/json/';   TzKey = 'timezone';  CcKey = 'country_code' }
+        @{ Name = 'ifconfig.co'; Url = 'https://ifconfig.co/json'; TzKey = 'time_zone'; CcKey = 'country_iso' }
+    )
+    foreach ($p in $providers) {
+        try {
+            $resp = Invoke-RestMethod -Uri $p.Url -TimeoutSec 5 -Headers @{ Accept = 'application/json' }
+            $tzVal = $resp.($p.TzKey)
+            $ccVal = $resp.($p.CcKey)
+            if (-not [string]::IsNullOrWhiteSpace($tzVal)) {
+                $ccNorm = if ($ccVal) { "$ccVal".Trim().ToUpperInvariant() } else { '' }
+                return @{ Timezone = "$tzVal".Trim(); Country = $ccNorm; Source = $p.Name }
+            }
+        } catch {}
+    }
+    return $null
+}
+
 Write-Host "Codex CLI & ChatGPT Environment Doctor v$Version (Windows)" -ForegroundColor White
 Write-Host 'Read-only local check · Never reads passwords, API key values, or Sessions' -ForegroundColor DarkGray
 
-# 1. System & Timezone
-Write-Title '1. System & Timezone (Anti-Downgrade Check)'
+# 1. System, Timezone, Exit Region & IPv6 Leak Check
+Write-Title '1. System, Timezone & Exit Region (Anti-Downgrade Check)'
 $tz = Get-TimeZone
 $offsetHours = $tz.BaseUtcOffset.TotalHours
 Write-Info "Windows Timezone: $($tz.Id) ($($tz.DisplayName))"
 
 if ($IpCheck -and -not $Offline) {
-    try {
-        $resp = Invoke-RestMethod -Uri 'https://ipinfo.io/json' -TimeoutSec 5
-        if ($resp.timezone) {
-            Write-Info "Exit Node Region: $($resp.country) · Exit Timezone: $($resp.timezone) (raw IP hidden)"
-            $chinaMismatch = ($tz.Id -eq 'China Standard Time') -and ($resp.timezone -notmatch 'Shanghai|Chongqing|Hong_Kong|Taipei|Singapore')
-            if ($chinaMismatch) {
-                Write-Warn "Local timezone is UTC+8 ($($tz.Id)) while exit node is $($resp.timezone). Align Windows timezone with your node in Settings -> Time & language -> Date & time."
+    $geo = Get-ExitGeo
+    if ($geo) {
+        $ccLabel = if ($geo.Country) { $geo.Country } else { 'unknown' }
+        Write-Info "Exit Node Region: $ccLabel · Exit Timezone: $($geo.Timezone) (via $($geo.Source), raw IP hidden)"
+
+        if (Test-UnsupportedRegion $geo.Country) {
+            Write-Action "Exit region '$($geo.Country)' is NOT supported by OpenAI — switch to a clean US/JP/SG/EU node to avoid 403 or model downgrade."
+        } else {
+            Write-Pass "Exit region ($ccLabel) is outside common OpenAI-blocked regions."
+        }
+
+        $expectedWinTz = Convert-IanaToWindowsTz $geo.Timezone
+        if ($expectedWinTz) {
+            if ($tz.Id -eq $expectedWinTz) {
+                Write-Pass "Windows timezone ($($tz.Id)) matches exit node timezone ($($geo.Timezone))."
             } else {
-                Write-Pass "Double-check Windows timezone ($($tz.Id)) matches exit region ($($resp.timezone))."
+                Write-Warn "Timezone mismatch: local is '$($tz.Id)', exit node '$($geo.Timezone)' expects '$expectedWinTz'. Align in Settings -> Time & language -> Date & time."
+            }
+        } elseif (($tz.Id -eq 'China Standard Time') -and ($geo.Timezone -notmatch 'Shanghai|Chongqing|Hong_Kong|Taipei|Singapore')) {
+            Write-Warn "Local timezone is UTC+8 ($($tz.Id)) while exit node is $($geo.Timezone). Align Windows timezone with your node."
+        } else {
+            Write-Info "Could not map '$($geo.Timezone)' automatically on this .NET version; verify it matches '$($tz.Id)'."
+        }
+
+        # IPv6 dual-stack leak check via native Windows curl.exe (country ISO only; raw IPv6 never printed)
+        $curlExe = Get-Command 'curl.exe' -ErrorAction SilentlyContinue
+        if ($curlExe) {
+            $v6cc = (& $curlExe.Source -6 -sS --connect-timeout 2 --max-time 4 'https://ifconfig.co/country-iso' 2>$null)
+            if ($v6cc) { $v6cc = "$v6cc".Trim().ToUpperInvariant() }
+            if (-not ($v6cc -match '^[A-Z]{2}$')) {
+                $v6cc = (& $curlExe.Source -6 -sS --connect-timeout 2 --max-time 4 'https://ipapi.co/country/' 2>$null)
+                if ($v6cc) { $v6cc = "$v6cc".Trim().ToUpperInvariant() }
+            }
+            if ($v6cc -match '^[A-Z]{2}$') {
+                if (Test-UnsupportedRegion $v6cc) {
+                    Write-Action "Possible IPv6 leak: IPv6 exits via unsupported region '$v6cc' while IPv4 exits via '$ccLabel'. Route IPv6 through TUN/proxy or disable IPv6."
+                } elseif ($geo.Country -and ($v6cc -ne $geo.Country)) {
+                    Write-Warn "IPv6 exit region ($v6cc) differs from IPv4 ($($geo.Country)) — dual-stack region split can trigger risk control."
+                } else {
+                    Write-Pass "IPv6 exit region ($v6cc) aligns with IPv4 ($ccLabel)."
+                }
+            } else {
+                Write-Info 'No direct IPv6 egress detected (no IPv6 leak risk).'
             }
         }
-    } catch {
-        Write-Warn 'Could not fetch exit node timezone from ipinfo.io (timeout or blocked).'
+    } else {
+        Write-Warn 'Could not fetch exit node timezone/region (ipinfo.io / ipapi.co / ifconfig.co all unreachable or rate-limited).'
     }
 } elseif ($offsetHours -eq 8 -and $tz.Id -eq 'China Standard Time') {
     Write-Warn 'System timezone is UTC+8 (China Standard Time). If using US/JP/EU nodes and seeing ChatGPT downgrade, align timezone with your node (tip: run with -IpCheck).'
@@ -153,7 +265,7 @@ if ($codexCmd) {
     $codexVer = (& codex --version | Select-Object -First 1)
     Write-Pass "Codex CLI found: $codexVer"
 } else {
-    Write-Warn 'Codex CLI not found. Install: powershell -ExecutionPolicy ByPass -c "irm https://chatgpt.com/codex/install.ps1 | iex"'
+    Write-Warn 'Codex CLI not found. Install via PowerShell (irm https://chatgpt.com/codex/install.ps1 | iex), npm, or Microsoft Store.'
 }
 
 $codexCfg = Join-Path $env:USERPROFILE '.codex\config.toml'
@@ -183,7 +295,7 @@ if ($Offline) {
             $sw.Stop()
             $statusCode = $_.Exception.Response.StatusCode.value__
             if ($statusCode) {
-                Write-Pass "Reached $url (HTTP $statusCode, ~$($sw.ElapsedMilliseconds) ms — TLS handshake succeeded)."
+                Write-Pass "Reached $url (TLS handshake OK, HTTP $statusCode, ~$($sw.ElapsedMilliseconds) ms)."
             } else {
                 Write-Action "Cannot reach $url from PowerShell (timeout / DNS / TLS blocked). Check proxy or TUN mode."
             }
@@ -197,10 +309,11 @@ Write-Host "PASS: $($script:PassCount)  |  WARN: $($script:WarnCount)  |  ACTION
 
 if ($script:ActionCount -gt 0) {
     Write-Host "`nRecommended Next Steps:" -ForegroundColor Yellow
-    Write-Host '  1. Remove leftover OPENAI_BASE_URL / relay variables in System Environment Variables or ~/.codex/config.toml.'
-    Write-Host '  2. Enable TUN mode if endpoints time out or Codex hits Reconnecting 5/5.'
-    Write-Host "  3. Re-authenticate: codex logout; codex  (select 'Sign in with ChatGPT')."
-    Write-Host '  4. Full guide: docs\troubleshooting.md'
+    Write-Host '  1. If exit IPv4/IPv6 is in an unsupported region (CN/HK/MO), switch to a clean US/JP/SG/EU node and route/disable IPv6.'
+    Write-Host '  2. Remove leftover OPENAI_BASE_URL / relay variables in System Environment Variables or ~/.codex/config.toml.'
+    Write-Host '  3. Enable TUN mode if endpoints time out or Codex hits Reconnecting 5/5.'
+    Write-Host "  4. Re-authenticate: codex logout; codex  (select 'Sign in with ChatGPT')."
+    Write-Host '  5. Full guide: docs\troubleshooting.md'
 } else {
     Write-Host "`nEnvironment looks clean! See docs\codex-cli.md for subscription login & /status checks." -ForegroundColor Green
 }

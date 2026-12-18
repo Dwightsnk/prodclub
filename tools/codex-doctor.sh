@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# codex-doctor.sh v2.0 — Read-only local diagnostic tool for Codex CLI & ChatGPT (macOS / Linux)
+# codex-doctor.sh v2.1 — Read-only local diagnostic tool for Codex CLI & ChatGPT (macOS / Linux)
 # License: MIT | Repo: https://github.com/Dwightsnk/prodclub
 # Privacy: Strictly read-only. Never reads, prints, or uploads passwords, API keys, or Sessions.
-#          Output hides your raw public IP so logs are safe to share in Issues.
+#          Output hides your raw public IPv4/IPv6 so logs are safe to share in Issues.
 
 set -u
 
-VERSION="2.0.0"
+VERSION="2.1.0"
 OFFLINE=0
 IP_CHECK=0
 NO_COLOR=0
@@ -26,14 +26,15 @@ Usage: bash tools/codex-doctor.sh [OPTIONS]
 
 Read-only local environment doctor for ChatGPT Plus / Pro & Codex CLI (macOS / Linux).
 Checks:
-  1. Local system timezone (and optional exit-IP timezone alignment with --ip-check)
+  1. Local system timezone, OpenAI unsupported-region check, exit-IP timezone alignment,
+     and IPv6 egress leak detection (--ip-check, with multi-source fallback)
   2. Conflicting third-party relay env vars (OPENAI_BASE_URL / OPENAI_API_KEY)
-  3. Shell proxy & virtual NIC (TUN / utun) status for 'Reconnecting 5/5'
+  3. Shell proxy & active IPv4 TUN / utun virtual NIC status for 'Reconnecting 5/5'
   4. Node.js, Codex CLI, ~/.codex/config.toml overrides, and auth file permissions
   5. HTTPS TLS handshake & latency check for chatgpt.com, auth.openai.com, api.openai.com
 
 Options:
-  --ip-check   Compare local timezone against exit IP timezone via ipinfo.io (raw IP stays hidden)
+  --ip-check   Compare local timezone & region against exit IPv4/IPv6 (raw IP stays hidden)
   --offline    Skip all network requests (strictly local checks only)
   --no-color   Disable ANSI terminal colors
   -v,--version Show script version
@@ -70,11 +71,66 @@ action() { ACTION_COUNT=$((ACTION_COUNT + 1)); printf "${C_RED}[ACTION]${C_RESET
 info()   { printf "${C_BLUE}[INFO]${C_RESET}   %s\n" "$1"; }
 title()  { printf "\n${C_BOLD}== %s ==${C_RESET}\n" "$1"; }
 
+is_unsupported_region() {
+  local cc
+  cc="$(printf '%s' "$1" | tr '[:lower:]' '[:upper:]')"
+  case "$cc" in
+    CN|HK|MO|RU|BY|IR|KP|SY|CU|VE) return 0 ;;
+    *) return 1 ;;
+  esac
+}
+
+extract_json_str() {
+  printf '%s' "$1" | sed -n "s/.*\"$2\"[[:space:]]*:[[:space:]]*\"\([^\"]*\)\".*/\1/p" | head -n 1
+}
+
+fetch_exit_geo() {
+  local body tz cc
+  REMOTE_TZ=""
+  REMOTE_CC=""
+  GEO_SOURCE=""
+
+  # Primary: ipinfo.io
+  body="$(curl -4 -sS --connect-timeout 4 --max-time 6 "https://ipinfo.io/json" 2>/dev/null || true)"
+  tz="$(extract_json_str "$body" "timezone")"
+  cc="$(extract_json_str "$body" "country")"
+  if [ -n "$tz" ]; then
+    REMOTE_TZ="$tz"
+    REMOTE_CC="$(printf '%s' "$cc" | tr '[:lower:]' '[:upper:]')"
+    GEO_SOURCE="ipinfo.io"
+    return 0
+  fi
+
+  # Fallback 1: ipapi.co (helps when shared proxy IPs hit ipinfo 429)
+  body="$(curl -4 -sS --connect-timeout 4 --max-time 6 "https://ipapi.co/json/" 2>/dev/null || true)"
+  tz="$(extract_json_str "$body" "timezone")"
+  cc="$(extract_json_str "$body" "country_code")"
+  if [ -n "$tz" ]; then
+    REMOTE_TZ="$tz"
+    REMOTE_CC="$(printf '%s' "$cc" | tr '[:lower:]' '[:upper:]')"
+    GEO_SOURCE="ipapi.co"
+    return 0
+  fi
+
+  # Fallback 2: ifconfig.co
+  body="$(curl -4 -sS --connect-timeout 4 --max-time 6 -H "Accept: application/json" "https://ifconfig.co/json" 2>/dev/null || true)"
+  tz="$(extract_json_str "$body" "time_zone")"
+  cc="$(extract_json_str "$body" "country_iso")"
+  if [ -n "$tz" ]; then
+    REMOTE_TZ="$tz"
+    REMOTE_CC="$(printf '%s' "$cc" | tr '[:lower:]' '[:upper:]')"
+    GEO_SOURCE="ifconfig.co"
+    return 0
+  fi
+
+  return 1
+}
+
 printf "${C_BOLD}Codex CLI & ChatGPT Environment Doctor v%s${C_RESET}\n" "$VERSION"
 printf "${C_DIM}Read-only local check · Never reads passwords, API key values, or Sessions${C_RESET}\n"
 
-# 1. OS & Timezone Check (+ optional exit-IP timezone alignment)
-title "1. System & Timezone (Anti-Downgrade Check)"
+# 1. OS, Timezone, Exit Region & IPv6 Leak Check
+title "1. System, Timezone & Exit Region (Anti-Downgrade Check)"
 OS_NAME="$(uname -s)"
 TZ_ABBR="$(date +%Z)"
 TZ_OFFSET="$(date +%z)"
@@ -89,11 +145,14 @@ fi
 info "OS: ${OS_NAME} · Local Timezone: ${TZ_IANA} (${TZ_ABBR} ${TZ_OFFSET})"
 
 if [ "$IP_CHECK" -eq 1 ] && [ "$OFFLINE" -eq 0 ] && command -v curl >/dev/null 2>&1; then
-  IP_JSON="$(curl -sS --connect-timeout 4 --max-time 6 "https://ipinfo.io/json" 2>/dev/null || true)"
-  REMOTE_TZ="$(printf '%s' "$IP_JSON" | sed -n 's/.*"timezone"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -n 1)"
-  REMOTE_CC="$(printf '%s' "$IP_JSON" | sed -n 's/.*"country"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -n 1)"
-  if [ -n "$REMOTE_TZ" ]; then
-    info "Exit Node Region: ${REMOTE_CC:-unknown} · Exit Timezone: ${REMOTE_TZ} (raw IP hidden)"
+  if fetch_exit_geo; then
+    info "Exit Node Region: ${REMOTE_CC:-unknown} · Exit Timezone: ${REMOTE_TZ} (via ${GEO_SOURCE}, raw IP hidden)"
+    if [ -n "$REMOTE_CC" ] && is_unsupported_region "$REMOTE_CC"; then
+      action "Exit region '${REMOTE_CC}' is NOT supported by OpenAI — switch to a clean US/JP/SG/EU node to avoid 403 or model downgrade."
+    else
+      pass "Exit region (${REMOTE_CC:-unknown}) is outside common OpenAI-blocked regions."
+    fi
+
     if [ "$REMOTE_TZ" = "$TZ_IANA" ]; then
       pass "Local timezone exactly matches your exit node timezone (${REMOTE_TZ})."
     else
@@ -104,8 +163,25 @@ if [ "$IP_CHECK" -eq 1 ] && [ "$OFFLINE" -eq 0 ] && command -v curl >/dev/null 2
         info "Linux fix: sudo timedatectl set-timezone ${REMOTE_TZ}"
       fi
     fi
+
+    # IPv6 dual-stack leak check (fetches ISO country code only; raw IPv6 is never queried or printed)
+    V6_CC="$(curl -6 -sS --connect-timeout 2 --max-time 4 "https://ifconfig.co/country-iso" 2>/dev/null | tr -d '[:space:]' | tr '[:lower:]' '[:upper:]' || true)"
+    if [ -z "$V6_CC" ] || ! printf '%s' "$V6_CC" | grep -Eq '^[A-Z]{2}$'; then
+      V6_CC="$(curl -6 -sS --connect-timeout 2 --max-time 4 "https://ipapi.co/country/" 2>/dev/null | tr -d '[:space:]' | tr '[:lower:]' '[:upper:]' || true)"
+    fi
+    if printf '%s' "$V6_CC" | grep -Eq '^[A-Z]{2}$'; then
+      if is_unsupported_region "$V6_CC"; then
+        action "Possible IPv6 leak: IPv6 exits via unsupported region '${V6_CC}' while IPv4 exits via '${REMOTE_CC:-unknown}'. Route IPv6 via TUN/proxy or disable IPv6."
+      elif [ -n "$REMOTE_CC" ] && [ "$V6_CC" != "$REMOTE_CC" ]; then
+        warn "IPv6 exit region (${V6_CC}) differs from IPv4 (${REMOTE_CC}) — dual-stack region split can trigger risk control."
+      else
+        pass "IPv6 exit region (${V6_CC}) aligns with IPv4 (${REMOTE_CC:-unknown})."
+      fi
+    else
+      info "No direct IPv6 egress detected (no IPv6 leak risk)."
+    fi
   else
-    warn "Could not fetch exit node timezone (ipinfo.io unreachable or timed out)."
+    warn "Could not fetch exit node timezone/region (ipinfo.io / ipapi.co / ifconfig.co all unreachable or rate-limited)."
   fi
 elif [ "$TZ_OFFSET" = "+0800" ] || [ "$TZ_IANA" = "Asia/Shanghai" ] || [ "$TZ_IANA" = "Asia/Chongqing" ]; then
   warn "System timezone is UTC+8 (${TZ_IANA}). If you use US/JP/EU nodes and see ChatGPT downgrade, align timezone with your node (tip: run with --ip-check)."
@@ -135,9 +211,9 @@ if [ "$FOUND_ENV" -eq 0 ]; then
 fi
 
 RC_HITS=()
-for rc in "$HOME/.zshrc" "$HOME/.bashrc" "$HOME/.bash_profile" "$HOME/.profile" "$HOME/.zprofile"; do
+for rc in "$HOME/.zshrc" "$HOME/.bashrc" "$HOME/.bash_profile" "$HOME/.profile" "$HOME/.zprofile" "$HOME/.config/fish/config.fish"; do
   if [ -f "$rc" ]; then
-    if grep -Eq '^[[:space:]]*export[[:space:]]+(OPENAI_BASE_URL|OPENAI_API_BASE|OPENAI_API_KEY)=' "$rc" 2>/dev/null; then
+    if grep -Eq '^[[:space:]]*(export|set([[:space:]]+-[a-zA-Z]+)*)[[:space:]]+(OPENAI_BASE_URL|OPENAI_API_BASE|OPENAI_API_KEY)([[:space:]]|=)' "$rc" 2>/dev/null; then
       RC_HITS+=("$rc")
     fi
   fi
@@ -150,7 +226,7 @@ else
   pass "No persisted OPENAI_BASE_URL / OPENAI_API_KEY exports in common shell profiles."
 fi
 
-# 3. Proxy & Virtual NIC (TUN) Check
+# 3. Proxy & Active Virtual NIC (TUN) Check
 title "3. Proxy & Virtual Network Interface (Reconnecting 5/5 Check)"
 PROXY_FOUND=0
 for pv in http_proxy https_proxy all_proxy HTTP_PROXY HTTPS_PROXY ALL_PROXY; do
@@ -161,23 +237,36 @@ for pv in http_proxy https_proxy all_proxy HTTP_PROXY HTTPS_PROXY ALL_PROXY; do
   fi
 done
 
-TUN_ACTIVE=0
+TUN_IFACES=""
 if [ "$OS_NAME" = "Darwin" ] && command -v ifconfig >/dev/null 2>&1; then
-  if ifconfig 2>/dev/null | grep -Eq '^utun[0-9]+:'; then
-    TUN_ACTIVE=1
-  fi
+  # Filter out macOS built-in link-local-only utun interfaces (e.g. iCloud/system utun0/1/2)
+  # and match only UP utun interfaces carrying a non-loopback IPv4 address.
+  TUN_IFACES="$(ifconfig 2>/dev/null | awk '
+    /^[^[:space:]]/ {
+      if (iface != "" && up && inet) print iface;
+      iface = ""; up = 0; inet = 0;
+      if ($1 ~ /^utun[0-9]+:$/) {
+        iface = $1; sub(/:$/, "", iface);
+        up = ($0 ~ /UP/);
+      }
+    }
+    /^[[:space:]]+inet [0-9]/ {
+      if (iface != "" && $2 !~ /^127\./) inet = 1;
+    }
+    END {
+      if (iface != "" && up && inet) print iface;
+    }
+  ' | tr '\n' ' ' | sed 's/[[:space:]]*$//')"
 elif command -v ip >/dev/null 2>&1; then
-  if ip link show 2>/dev/null | grep -Eq 'tun[0-9]+|utun[0-9]+|Meta|singbox|clash|wg[0-9]+'; then
-    TUN_ACTIVE=1
-  fi
+  TUN_IFACES="$(ip -o -4 addr show up 2>/dev/null | awk '$2 ~ /^(tun|utun|Meta|mihomo|singbox|clash|wg)/ {print $2}' | sort -u | tr '\n' ' ' | sed 's/[[:space:]]*$//')"
 fi
 
-if [ "$TUN_ACTIVE" -eq 1 ]; then
-  pass "Virtual network interface (TUN/utun) detected — reduces SSE/WebSocket drops ('Reconnecting 5/5')."
+if [ -n "$TUN_IFACES" ]; then
+  pass "Active IPv4 virtual network interface (TUN) detected: ${TUN_IFACES} — reduces SSE/WebSocket drops ('Reconnecting 5/5')."
 elif [ "$PROXY_FOUND" -eq 1 ]; then
-  warn "Shell HTTP(S)_PROXY set without an obvious TUN interface. If Codex hits 'Reconnecting 5/5', enable TUN mode."
+  warn "Shell HTTP(S)_PROXY set without an active IPv4 TUN interface. If Codex hits 'Reconnecting 5/5', enable TUN mode."
 else
-  warn "No shell proxy or obvious TUN interface detected. Verify terminal traffic routes cleanly to OpenAI."
+  warn "No shell proxy or active IPv4 TUN interface detected (system link-local utun ignored). Verify terminal traffic routes cleanly to OpenAI."
 fi
 
 # 4. Node.js, Codex CLI, Config & Auth File Permissions
@@ -193,7 +282,7 @@ if command -v codex >/dev/null 2>&1; then
   CODEX_VER="$(codex --version 2>/dev/null | head -n 1 || echo installed)"
   pass "Codex CLI found: ${CODEX_VER}"
 else
-  warn "Codex CLI not found in PATH. Install: curl -fsSL https://chatgpt.com/codex/install.sh | sh"
+  warn "Codex CLI not found in PATH. Install: curl -fsSL https://chatgpt.com/codex/install.sh | sh (or brew install --cask codex)"
 fi
 
 CODEX_CFG="$HOME/.codex/config.toml"
@@ -233,6 +322,8 @@ elif command -v curl >/dev/null 2>&1; then
     TTFB_MS="$(awk -v s="$TTFB_SEC" 'BEGIN { printf "%.0f", s * 1000 }' 2>/dev/null || echo "?")"
     if [ "$HTTP_CODE" = "000" ]; then
       action "Cannot reach ${endpoint} from terminal (timeout / DNS / TLS blocked). Check proxy or TUN mode."
+    elif [ "$HTTP_CODE" = "403" ] || [ "$HTTP_CODE" = "401" ] || [ "$HTTP_CODE" = "404" ] || [ "$HTTP_CODE" = "421" ]; then
+      pass "Reached ${endpoint} (TLS handshake OK, HTTP ${HTTP_CODE}, TTFB ~${TTFB_MS} ms)."
     else
       pass "Reached ${endpoint} (HTTP ${HTTP_CODE}, TTFB ~${TTFB_MS} ms)."
     fi
@@ -247,10 +338,11 @@ printf "PASS: ${C_GREEN}%d${C_RESET}  |  WARN: ${C_YELLOW}%d${C_RESET}  |  ACTIO
 
 if [ "$ACTION_COUNT" -gt 0 ]; then
   printf "\n${C_YELLOW}Recommended Next Steps:${C_RESET}\n"
-  printf "  1. Remove leftover OPENAI_BASE_URL / relay overrides in your shell or ~/.codex/config.toml.\n"
-  printf "  2. Enable TUN mode if terminal endpoints time out or Codex hits Reconnecting 5/5.\n"
-  printf "  3. Re-authenticate: codex logout && codex  (select 'Sign in with ChatGPT').\n"
-  printf "  4. Full guide: docs/troubleshooting.md\n"
+  printf "  1. If exit IPv4/IPv6 is in an unsupported region (e.g. CN/HK/MO), switch to a clean US/JP/SG/EU node and route/disable IPv6.\n"
+  printf "  2. Remove leftover OPENAI_BASE_URL / relay overrides in your shell or ~/.codex/config.toml.\n"
+  printf "  3. Enable TUN mode if terminal endpoints time out or Codex hits Reconnecting 5/5.\n"
+  printf "  4. Re-authenticate: codex logout && codex  (select 'Sign in with ChatGPT').\n"
+  printf "  5. Full guide: docs/troubleshooting.md\n"
 else
   printf "\n${C_GREEN}Environment looks clean!${C_RESET} See docs/codex-cli.md for subscription login & /status checks.\n"
 fi
