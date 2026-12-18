@@ -29,7 +29,7 @@
 
 ### 第 1 步：核对优惠码与实时报价，选择档位
 
-通过优惠入口确认页面已带入优惠码 **`E6Q49F`**，核对最新人民币参考价（当前快照 Plus `¥126.88` / Pro 10x `¥683.90` / Pro 20x `¥1,109` / Pro 50x `¥3,449` / Codex 接码长效 `¥26.88`·短效 `¥16.50`）与「可开发票」标记：
+通过优惠入口确认页面已带入优惠码 **`E6Q49F`**，核对最新人民币参考价（当前快照 ChatGPT Plus `¥129.88` / Pro 10x `¥699` / Pro 20x `¥1,159` / Pro 50x `¥3,549` / Codex 接码短效 `¥16.50`·长效 `¥26.88` / Gemini Pro `¥169`·Ultra 5x `¥859`·Ultra 20x `¥1,589`）与「可开发票」标记：
 
 ![Step 1 选档位与核对优惠码](../assets/step-1-plans.png)
 
@@ -41,7 +41,7 @@
 
 ### 第 3 步：支付宝或 USDT 扫码付款（服务费 ¥0）
 
-提交订单后生成专属订单号，支持**支付宝人民币扫码**（部分档位支持 USDT BEP20 / TRC20）。收款码通常 20 分钟内有效，付款完成后页面会自动推进，无需手动刷新：
+提交订单后生成专属订单号，支持**支付宝人民币扫码**（部分档位支持 USDT BEP20 / Polygon / TRC20）。收款码通常 20 分钟内有效，付款完成后页面会自动推进，无需手动刷新：
 
 ![Step 3 扫码付款](../assets/step-3-pay.png)
 
@@ -91,3 +91,4 @@
 - [ChatGPT Session 是什么？怎么获取与安全提交](https://prodclub.party/guides/session-safety/?utm_source=github&utm_medium=docs)
 - [ChatGPT Plus 怎么升级 Pro？菲区覆盖升级与退差价说明](https://prodclub.party/guides/chatgpt-plus-to-pro/?utm_source=github&utm_medium=docs)
 - [ChatGPT 订阅可以开发票吗？企业报销与 5% 税点说明](https://prodclub.party/guides/chatgpt-invoice/?utm_source=github&utm_medium=docs)
+- [Gemini Pro / Ultra 5x / 20x 个人 Gmail 原号直充 4 步准备教程](https://prodclub.party/guides/gemini-pro-ultra/?utm_source=github&utm_medium=docs)

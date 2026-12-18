@@ -193,7 +193,7 @@
   <header>
     <div>
       <h1>ChatGPT 订阅选型 &amp; 账号可充自检工作台</h1>
-      <p class="subtitle">纯离线单文件工具 · 零数据上传 · 参考价快照核对于 2026-12-15（邀请码 E6Q49F）</p>
+      <p class="subtitle">纯离线单文件工具 · 零数据上传 · 参考价快照核对于 2026-12-19（邀请码 E6Q49F）</p>
     </div>
     <span class="meta-pill">完全本地运行 · MIT Open Source</span>
   </header>
@@ -241,7 +241,7 @@
         <label>手头是否有可收 OpenAI 短信的海外手机号？<small>（仅 Codex 触发验证时用）</small></label>
         <div class="seg" data-group="sms">
           <button data-val="yes" class="is-on">有 / 暂未触发</button>
-          <button data-val="no">没有（按长效约 +¥26.88）</button>
+          <button data-val="no">没有（按短效约 +¥16.50）</button>
         </div>
       </div>
     </div>
@@ -255,8 +255,8 @@
       </div>
 
       <div class="stats">
-        <div class="stat"><small>参考月费</small><strong id="rec-price">¥126.88</strong></div>
-        <div class="stat"><small>折合日均</small><strong id="rec-daily">¥4.23</strong></div>
+        <div class="stat"><small>参考月费</small><strong id="rec-price">¥129.88</strong></div>
+        <div class="stat"><small>折合日均</small><strong id="rec-daily">¥4.33</strong></div>
         <div class="stat"><small>官方标价</small><strong id="rec-official">$20/月</strong></div>
       </div>
 
@@ -272,6 +272,7 @@
       <div class="cta-row">
         <a class="btn btn-primary" href="https://prodclub.ai/r/E6Q49F" target="_blank" rel="noopener noreferrer sponsored">查看 ProdClub 实时报价（E6Q49F）↗</a>
         <a class="btn" href="https://prodclub.party/guides/chatgpt-pro-tiers/?utm_source=github&utm_medium=calculator" target="_blank" rel="noopener noreferrer">Pro 档位深度评测</a>
+        <a class="btn" href="https://prodclub.party/guides/gemini-pro-ultra/?utm_source=github&utm_medium=calculator" target="_blank" rel="noopener noreferrer">Gemini 三档指南</a>
       </div>
     </div>
   </section>
@@ -303,7 +304,7 @@
         <label>3. 计划付款方式</label>
         <div class="seg" data-group="payMethod">
           <button data-val="alipay" class="is-on">支付宝（人民币）</button>
-          <button data-val="usdt">USDT（BEP20 / TRC20）</button>
+          <button data-val="usdt">USDT（BEP20 / Polygon / TRC20）</button>
         </div>
       </div>
 
@@ -332,19 +333,19 @@
   </section>
 
   <footer>
-    价格为 2026-12-15 核对快照，实际支付、接码在售规格与售后条款以 ProdClub 结算页为准 · 选购前咨询 QQ 2079651488 ·
+    价格为 2026-12-19 核对快照，实际支付、接码在售规格与售后条款以 ProdClub 结算页为准 · 选购前咨询 QQ 2079651488 ·
     <a href="https://prodclub.party/?utm_source=github&utm_medium=calculator" target="_blank" rel="noopener noreferrer">AI PASS 在线指南</a>
   </footer>
 </div>
 
 <script>
 const TIERS = [
-  { id: 'plus',  name: 'ChatGPT Plus',    official: '$20/月',  price: 126.88, limit5h: '有（短窗口）', mult: '1x' },
-  { id: 'pro10', name: 'ChatGPT Pro 10x', official: '$100/月', price: 683.90, limit5h: '无 5h 限额',  mult: '10x' },
-  { id: 'pro20', name: 'ChatGPT Pro 20x', official: '$200/月', price: 1109,   limit5h: '无 5h 限额',  mult: '20x' },
-  { id: 'pro50', name: 'ChatGPT Pro 50x', official: '$500/月', price: 3449,   limit5h: '无 5h 限额',  mult: '50x' },
+  { id: 'plus',  name: 'ChatGPT Plus',    official: '$20/月',  price: 129.88, limit5h: '有（短窗口）', mult: '1x' },
+  { id: 'pro10', name: 'ChatGPT Pro 10x', official: '$100/月', price: 699,    limit5h: '无 5h 限额',  mult: '10x' },
+  { id: 'pro20', name: 'ChatGPT Pro 20x', official: '$200/月', price: 1159,   limit5h: '无 5h 限额',  mult: '20x' },
+  { id: 'pro50', name: 'ChatGPT Pro 50x', official: '$500/月', price: 3549,   limit5h: '无 5h 限额',  mult: '50x' },
 ];
-const SMS_PRICE = 26.88;
+const SMS_PRICE = 16.50;
 
 const state = {
   hours: 2,
@@ -398,23 +399,23 @@ function renderCalc() {
   let reason = '日常问答、写作与轻中度编码辅助，Plus 性价比最高。';
 
   if (state.codex === 'extreme' && state.hours >= 6) {
-    rec = state.budget >= 3449 ? TIERS[3] : state.budget >= 1109 ? TIERS[2] : TIERS[1];
+    rec = state.budget >= 3549 ? TIERS[3] : state.budget >= 1159 ? TIERS[2] : TIERS[1];
     reason = rec.id === 'pro50'
       ? '多仓库极限并发且预算充足，Pro 50x 提供最大周额度池。'
       : '高并发开发场景受预算约束，优先选择当前预算内最高的 Pro 档位，先跑一周看 /status 真实消耗。';
   } else if (state.codex === 'heavy' || (state.limit === 'often' && state.hours >= 4.5)) {
-    if (state.hours >= 5.5 && state.budget >= 1109) {
+    if (state.hours >= 5.5 && state.budget >= 1159) {
       rec = TIERS[2];
-      reason = 'Pro 20x 相比 10x 额度翻倍而月费仅多 ¥425.10，单位额度性价比最高，适合全天候 Codex 主力开发。';
-    } else if (state.budget >= 683.90) {
+      reason = 'Pro 20x 相比 10x 额度翻倍而月费仅多 ¥460，单位额度性价比最高，适合全天候 Codex 主力开发。';
+    } else if (state.budget >= 699) {
       rec = TIERS[1];
       reason = 'Pro 10x 取消了 Plus 的 5 小时短窗口限制，并提供约 10 倍周额度，是重度开发者的甜蜜点。';
     } else {
       rec = TIERS[0];
-      reason = '当前预算优先选择 Plus（¥126.88），如后续频繁撞 5 小时限额再升级 Pro 10x。';
+      reason = '当前预算优先选择 Plus（¥129.88），如后续频繁撞 5 小时限额再升级 Pro 10x。';
     }
   } else if (state.limit === 'often' || (state.limit === 'sometimes' && state.hours >= 4)) {
-    if (state.budget >= 683.90) {
+    if (state.budget >= 699) {
       rec = TIERS[1];
       reason = '高频触发 5 小时限额最伤效率，升级 Pro 10x 即可彻底解除短窗口卡顿。';
     } else {
@@ -435,11 +436,11 @@ function renderCalc() {
   const notes = [
     `订阅直连 Codex CLI（Sign in with ChatGPT）直接消耗套餐额度，无需另充 OpenAI API 余额。`,
     rec.id === 'plus'
-      ? `如果连续两周触发 3 次以上 5 小时限额，再升级 Pro 10x（差价约 ¥557/月）最划算。`
-      : `从 Pro 10x 升到 Pro 20x 仅多 ¥425.10，但周额度翻倍，适合用完 10x 的重度用户。`,
+      ? `如果连续两周触发 3 次以上 5 小时限额，再升级 Pro 10x（差价约 ¥569/月）最划算。`
+      : `从 Pro 10x 升到 Pro 20x 仅多 ¥460，但周额度翻倍，适合用完 10x 的重度用户。`,
   ];
   if (extraSms) {
-    notes.push(`已按长效接码参考价 ¥${SMS_PRICE.toFixed(2)} 计入（短效在售时约 ¥16.50，长短效按供应切换、大厅通常仅上架其中一种，且仅登录触发手机验证时才需购买）。`);
+    notes.push(`已按当前大厅在售的短效接码参考价 ¥${SMS_PRICE.toFixed(2)} 计入（长效在售时约 ¥26.88，长短效按供应切换、大厅通常仅上架其中一种，且仅登录触发手机验证时才需购买）。`);
   }
   document.getElementById('rec-notes').innerHTML = notes.map((n) => `<li>${n}</li>`).join('');
 
