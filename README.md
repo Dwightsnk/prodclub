@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.png" alt="ProdClub Guide & Codex Toolkit — ChatGPT Plus/Pro 选型、Codex CLI 排错工具与自有号直充指南" width="100%" />
+  <img src="assets/banner.png" alt="ProdClub Guide & Codex Toolkit — ChatGPT Plus/Pro 与 Gemini 选型、跨平台 Codex CLI 排错脚本与自有号免卡密直充指南" width="100%" />
 </p>
 
 <h1 align="center">ProdClub Guide &amp; Codex Toolkit</h1>
