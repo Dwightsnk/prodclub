@@ -35,9 +35,9 @@
 | 模块 | 解决什么问题 | 零门槛入口 / 源码 |
 | :--- | :--- | :--- |
 | **最新价表与 Pro / Gemini 选型** | 覆盖 ChatGPT Plus、Pro 10x / 20x / 50x、Gemini Pro / Ultra 三档与 Codex `+1` 接码核对快照 | [在线计算器](https://prodclub.party/resources/plan-calculator/?utm_source=github&utm_medium=readme) · [`tools/plan-calculator.html`](tools/plan-calculator.html) |
-| **Codex 跨平台自检脚本** | 一键排查**出口 IP 时区偏差（防降智）**、**残留中转站 `OPENAI_BASE_URL`**、**TUN 虚拟网卡（5 次重连）**与三端点延迟 | macOS/Linux：[`codex-doctor.sh`](tools/codex-doctor.sh) · Win：[`codex-doctor.ps1`](tools/codex-doctor.ps1) |
+| **Codex 跨平台自检脚本** | 一键排查出口地区与时区偏差（防降智）、IPv6 泄露、残留中转站 `OPENAI_BASE_URL`、真实 TUN 虚拟网卡（5 次重连）与三端点延迟 | macOS/Linux：[`codex-doctor.sh`](tools/codex-doctor.sh) · Win：[`codex-doctor.ps1`](tools/codex-doctor.ps1) |
 | **Codex CLI 开箱配置包** | 官方订阅直连 `config.toml` 与项目级 `AGENTS.md` 规范模板，外加 SSH `--device-auth` 登录速查 | [`codex-starter/`](codex-starter/) |
-| **全生命周期中文百科** | 免卡密图文、Session 正误对照、新号养号防降智、5 次重连排查、取消自动续费与 21 问 FAQ | [`docs/`](#六完整文档目录与深度阅读) |
+| **全生命周期中文百科** | 免卡密图文、Session 正误对照、新号养号防降智、Codex 容量不足与 5 次重连排查、取消续费及 21 问 FAQ | [`docs/`](#六完整文档目录与深度阅读) |
 
 ---
 
