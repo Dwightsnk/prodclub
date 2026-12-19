@@ -181,13 +181,11 @@ powershell -ExecutionPolicy Bypass -File tools\codex-doctor.ps1 -Offline
 ## 五、高频排错与答疑
 
 <details>
-<summary><strong>1. 新号防降智、ChatGPT 突然变笨或 Codex 报错 Reconnecting 5/5 怎么办？</strong></summary>
+<summary><strong>1. 新号防降智、Codex 报「所选模型当前容量不足」或 Reconnecting 5/5 怎么办？</strong></summary>
 
-1. 先运行自检脚本（macOS/Linux：`bash tools/codex-doctor.sh --ip-check`；Windows：`tools\codex-doctor.ps1 -IpCheck`），排查**系统时区与出口节点是否一致**、**是否残留中转站 `OPENAI_BASE_URL` / `OPENAI_API_KEY`**、**是否开启了虚拟网卡（TUN）模式**；
-2. 务必给账号绑定 **2FA 双重验证**，刚注册的新号建议先免费版正常使用 3–7 天再开订阅；
-3. 调整环境后静置 2–5 天，若仍异常可通过 OpenAI 官方帮助中心转接人工客服（Human Agent）说明正常使用情况。
-
-完整排查清单见 [`docs/troubleshooting.md`](docs/troubleshooting.md)。
+1. 先运行自检脚本（macOS/Linux：`bash tools/codex-doctor.sh --ip-check`；Windows：`tools\codex-doctor.ps1 -IpCheck`），排查**出口是否落在不支持地区**、**IPv6 泄露**、**系统时区偏差**、**残留中转站 `OPENAI_BASE_URL` / `OPENAI_API_KEY`** 与 **真实 TUN 网卡状态**；
+2. 若遇到 **「所选模型当前容量不足。请尝试更换模型。」**：先别急着换号或反复改密——它与个人用量耗尽、账号风控是三件不同的事。先查 `status.openai.com` 与 `/status` 并尝试换模型等待；持续复现时先在 Codex 内提交反馈保存会话 ID，再在 `help.openai.com` 分步确认账号状态并请求转人工，详看 [`docs/troubleshooting.md`](docs/troubleshooting.md)；
+3. 务必给账号绑定 **2FA 双重验证**，新号先免费版正常使用 3–7 天再开订阅，日常避免重置前突击开大量并发与接入第三方反代。
 </details>
 
 <details>
@@ -230,7 +228,7 @@ powershell -ExecutionPolicy Bypass -File tools\codex-doctor.ps1 -Offline
 ### 本仓库文档（`docs/`）
 - [`docs/plans.md`](docs/plans.md) — Plus 与 Pro 10x（Pro 100）/ 20x（Pro 200）/ 50x（Pro 500）深度选购、代充 vs 成品号 vs 合租、API 计费区别
 - [`docs/step-by-step.md`](docs/step-by-step.md) — 免卡密直充 5 步保姆级教程、Session 正误对照、可充账号边界、退款与开票说明
-- [`docs/troubleshooting.md`](docs/troubleshooting.md) — 新号养号防降智、Codex `Reconnecting 5/5` 排错与信用卡被拒原因
+- [`docs/troubleshooting.md`](docs/troubleshooting.md) — 新号养号防降智、Codex「容量不足」转人工 SOP、`Reconnecting 5/5` 与信用卡被拒排查
 - [`docs/codex-cli.md`](docs/codex-cli.md) — Codex CLI 全平台安装、订阅直连、美国 `+1` 长效/短效接码、限额机制与 vs Claude Code 对比
 - [`docs/safety-and-renew.md`](docs/safety-and-renew.md) — 封号真相、Session 安全加固、网页 / App Store / Google Play 取消自动续费指南
 - [`docs/faq.md`](docs/faq.md) — 21 条全量高频答疑速查（含 Gemini 准备边界）

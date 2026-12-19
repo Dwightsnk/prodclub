@@ -20,8 +20,8 @@
 ### 4. 新注册的账号可以直接开 Plus / Pro 吗？
 技术上可以，但**非常建议新号先养 3–7 天再开订阅**：绑定 2FA、对齐电脑时区与节点地区、代理开启 TUN 虚拟网卡、先用免费版正常问答几天，能大幅降低新号触发降智的概率。详见 [`troubleshooting.md`](troubleshooting.md)。
 
-### 5. 遇到 ChatGPT 降智或 Codex 报错 `Reconnecting 5/5` 怎么办？
-先在本机运行本仓库自带的自检脚本 `bash tools/codex-doctor.sh` 排查时区、残留中转站变量和 TUN 网卡状态；若按 [`troubleshooting.md`](troubleshooting.md) 调整并静置 2–5 天后仍异常，可联系 OpenAI 官方人工客服（Human Agent）说明正常使用情况。
+### 5. 遇到 ChatGPT 降智、Codex 报「所选模型当前容量不足」或 `Reconnecting 5/5` 怎么办？
+先运行本仓库自检脚本 `bash tools/codex-doctor.sh --ip-check`（Windows 运行 `tools\codex-doctor.ps1 -IpCheck`）排除不支持地区、IPv6 泄露、时区偏差、残留中转站与 TUN 状态。若遇「所选模型当前容量不足」，先别急着换号或改密：先查状态页与 `/status`、换模型等待，持续复现时先在 Codex 提交反馈保存会话 ID，再在 `help.openai.com` 分步申请转人工（避免一上来只丢报错原文被 AI 机器人自动关单），完整 4 步 SOP 与预防习惯见 [`troubleshooting.md`](troubleshooting.md)。
 
 ---
 
