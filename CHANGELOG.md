@@ -2,6 +2,16 @@
 
 本文件记录本仓库的参考价快照同步、工具脚本迭代与排错文档更新。所有价格均为核对当日的静态快照，实时金额以 ProdClub 结算页为准。
 
+## [2026-12-21 v2026.12.4] ChatGPT Plus 参考价同步与降智退出静置案例补充
+
+### 价格快照同步（优惠码 `E6Q49F`，核对于 2026-12-21）
+- **ChatGPT Plus**：`¥129.88` → **`¥128.88 / 月`**（下调 ¥1.00，官方 $20/月）；
+- ChatGPT Pro（10x `¥699` / 20x `¥1,159` / 50x `¥3,549`）、Gemini（Pro `¥169` / Ultra 5x `¥859` / Ultra 20x `¥1,589`）与 Codex 美国 `+1` 接码（在售短效 `¥16.50` / 长效参考 `¥26.88`）维持不变；
+- 同步更新 `README.md`、`docs/plans.md`、`docs/step-by-step.md`、`docs/codex-cli.md`、`docs/faq.md` 与离线 [`tools/plan-calculator.html`](tools/plan-calculator.html) 的 Plus 参考价、日均折算（`¥4.30`）与 Pro 10x 差价（约 `¥570/月`）。
+
+### 排错文档补充
+- **新增 ChatGPT 降智「退出登录静置 1–2 天」实测恢复案例**：在 `docs/troubleshooting.md`、`README.md` 与 `docs/faq.md` 补充换干净节点并用无痕窗口测试仍降智时的实操思路（主动退出登录并暂停高频试探与切节点，静置 24–48 小时后再在稳定节点重登复测，明确标注属个案实测经验、非官方保证）。
+
 ## [2026-12-19 v2026.12.3] 全线 ChatGPT 报价同步、新增 Gemini 三档与 USDT Polygon 说明
 
 ### 价格快照同步（优惠码 `E6Q49F`，核对于 2026-12-19）

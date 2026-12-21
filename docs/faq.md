@@ -1,6 +1,6 @@
 # 全量高频问答（FAQ · 21 问速查）
 
-> 核对日期：`2026-12-19`。覆盖购买前核对、Session 安全、封号/降智、菲区与升级退差价、Codex 接码、Gemini 个人 Gmail 直充、续费退款与开票全流程。完整专题文章见在线主站 [AI PASS（prodclub.party）](https://prodclub.party/?utm_source=github&utm_medium=docs)。
+> 核对日期：`2026-12-21`。覆盖购买前核对、Session 安全、封号/降智、菲区与升级退差价、Codex 接码、Gemini 个人 Gmail 直充、续费退款与开票全流程。完整专题文章见在线主站 [AI PASS（prodclub.party）](https://prodclub.party/?utm_source=github&utm_medium=docs)。
 
 ---
 
@@ -21,7 +21,7 @@
 技术上可以，但**非常建议新号先养 3–7 天再开订阅**：绑定 2FA、对齐电脑时区与节点地区、代理开启 TUN 虚拟网卡、先用免费版正常问答几天，能大幅降低新号触发降智的概率。详见 [`troubleshooting.md`](troubleshooting.md)。
 
 ### 5. 遇到 ChatGPT 降智、Codex 报「所选模型当前容量不足」或 `Reconnecting 5/5` 怎么办？
-先运行本仓库自检脚本 `bash tools/codex-doctor.sh --ip-check`（Windows 运行 `tools\codex-doctor.ps1 -IpCheck`）排除不支持地区、IPv6 泄露、时区偏差、残留中转站与 TUN 状态。若遇「所选模型当前容量不足」，先别急着换号或改密：先查状态页与 `/status`、换模型等待，持续复现时先在 Codex 提交反馈保存会话 ID，再在 `help.openai.com` 分步申请转人工（避免一上来只丢报错原文被 AI 机器人自动关单），完整 4 步 SOP 与预防习惯见 [`troubleshooting.md`](troubleshooting.md)。
+先运行本仓库自检脚本 `bash tools/codex-doctor.sh --ip-check`（Windows 运行 `tools\codex-doctor.ps1 -IpCheck`）排除不支持地区、IPv6 泄露、时区偏差、残留中转站与 TUN 状态；若更换干净节点并用无痕窗口测试仍降智，可尝试主动退出登录静置 1–2 天后再在稳定节点重登复测（属实际用户个案经验）。若遇「所选模型当前容量不足」，先别急着换号或改密：先查状态页与 `/status`、换模型等待，持续复现时先在 Codex 提交反馈保存会话 ID，再在 `help.openai.com` 分步申请转人工（避免一上来只丢报错原文被 AI 机器人自动关单），完整排查与转人工 SOP 见 [`troubleshooting.md`](troubleshooting.md)。
 
 ---
 
@@ -58,7 +58,7 @@
 可以。下单前确认商品带有「**可开发票**」标记，开通成功后凭订单号联系平台客服开票，另收开票金额 **5% 的税点**。
 
 ### 14. 优惠码 `E6Q49F` 怎么用？可以重复用吗？
-直接通过带码入口进入即可自动带入优惠价（也可在下单页优惠码栏核对填入 `E6Q49F`），续费或下次购买时可重复使用。当前核对快照：ChatGPT Plus `¥129.88`、Pro 10x `¥699`、Pro 20x `¥1,159`、Pro 50x `¥3,549`、Codex 接码当前在售短效 `¥16.50` / 长效参考 `¥26.88`、Gemini Pro `¥169` / Ultra 5x `¥859` / Ultra 20x `¥1,589`（以结算页实时在售规格与金额为准）。
+直接通过带码入口进入即可自动带入优惠价（也可在下单页优惠码栏核对填入 `E6Q49F`），续费或下次购买时可重复使用。当前核对快照：ChatGPT Plus `¥128.88`、Pro 10x `¥699`、Pro 20x `¥1,159`、Pro 50x `¥3,549`、Codex 接码当前在售短效 `¥16.50` / 长效参考 `¥26.88`、Gemini Pro `¥169` / Ultra 5x `¥859` / Ultra 20x `¥1,589`（以结算页实时在售规格与金额为准）。
 
 ### 15. 国内信用卡自己在官网付老被拒怎么办？
 通常是发卡行拒付跨境订阅、账单地址与 IP 地区冲突或同卡/同设备触发 Stripe 限制。不要连续狂点重试，可按 [`troubleshooting.md`](troubleshooting.md) 排查，或直接改用支持支付宝的自有账号直充。
