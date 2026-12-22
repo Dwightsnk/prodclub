@@ -1,6 +1,6 @@
 # 全量高频问答（FAQ · 21 问速查）
 
-> 核对日期：`2026-12-21`。覆盖购买前核对、Session 安全、封号/降智、菲区与升级退差价、Codex 接码、Gemini 个人 Gmail 直充、续费退款与开票全流程。完整专题文章见在线主站 [AI PASS（prodclub.party）](https://prodclub.party/?utm_source=github&utm_medium=docs)。
+> 核对日期：`2026-12-22`。覆盖购买前核对、Session 安全、封号/降智、菲区与升级退差价、Codex 接码、Gemini 个人 Gmail 直充、续费退款与开票全流程。完整专题文章见在线主站 [AI PASS（prodclub.party）](https://prodclub.party/?utm_source=github&utm_medium=docs)。
 
 ---
 
@@ -58,7 +58,7 @@
 可以。下单前确认商品带有「**可开发票**」标记，开通成功后凭订单号联系平台客服开票，另收开票金额 **5% 的税点**。
 
 ### 14. 优惠码 `E6Q49F` 怎么用？可以重复用吗？
-直接通过带码入口进入即可自动带入优惠价（也可在下单页优惠码栏核对填入 `E6Q49F`），续费或下次购买时可重复使用。当前核对快照：ChatGPT Plus `¥128.88`、Pro 10x `¥699`、Pro 20x `¥1,159`、Pro 50x `¥3,549`、Codex 接码当前在售短效 `¥16.50` / 长效参考 `¥26.88`、Gemini Pro `¥169` / Ultra 5x `¥859` / Ultra 20x `¥1,589`（以结算页实时在售规格与金额为准）。
+直接通过带码入口进入即可自动带入优惠价（也可在下单页优惠码栏核对填入 `E6Q49F`），续费或下次购买时可重复使用。当前核对快照：ChatGPT Plus `¥127.88`、Pro 10x `¥685.80`、Pro 20x `¥1,109`、Pro 50x `¥3,549`、Codex 接码当前在售短效 `¥16.50` / 长效参考 `¥26.88`、Gemini Pro `¥168` / Ultra 5x `¥819` / Ultra 20x `¥1,549`（以结算页实时在售规格与金额为准）。
 
 ### 15. 国内信用卡自己在官网付老被拒怎么办？
 通常是发卡行拒付跨境订阅、账单地址与 IP 地区冲突或同卡/同设备触发 Stripe 限制。不要连续狂点重试，可按 [`troubleshooting.md`](troubleshooting.md) 排查，或直接改用支持支付宝的自有账号直充。
@@ -77,7 +77,7 @@
 先用 `bash tools/codex-doctor.sh` 查出残留的 `OPENAI_BASE_URL` / `OPENAI_API_KEY` 环境变量和 `~/.codex/config.toml` 自定义配置，全部清理后再执行 `codex logout && codex`，选择 `Sign in with ChatGPT` 即可。
 
 ### 19. Pro 10x、20x、50x 怎么选最划算？
-90% 从 Plus 升级上来的个人重度用户选 **Pro 10x（¥699/月）** 即可享受无 5 小时限额 + 10 倍周额度（原 5x 升级）；如果用 10x 依然周中见底，**Pro 20x（¥1,159/月）** 额度翻倍仅多 ¥460，单位额度性价比最高。可直接用本仓库的离线工具 [`../tools/plan-calculator.html`](../tools/plan-calculator.html) 测算。
+90% 从 Plus 升级上来的个人重度用户选 **Pro 10x（¥685.80/月）** 即可享受无 5 小时限额 + 10 倍周额度（原 5x 升级）；如果用 10x 依然周中见底，**Pro 20x（¥1,109/月）** 额度翻倍仅多 ¥423.20，单位额度性价比最高。可直接用本仓库的离线工具 [`../tools/plan-calculator.html`](../tools/plan-calculator.html) 测算。
 
 ### 20. Gemini Pro / Ultra 直充有什么门槛？和 ChatGPT 流程一样吗？
 **步骤比 ChatGPT 繁琐，怕麻烦或不了解的不建议入手。** 按 ProdClub 官方教程，需使用普通个人 `@gmail.com` 账号（非 Workspace / 监护号，且无生效中的 Google One / Gemini 订阅、无其他地区家庭组或旧 Play 余额），开通前要在电脑端核对 Play 验证偏好、删除/关闭旧 Google 付款资料（留空即可，不要自己新建美区资料），并在 Chrome / Edge 开发者模式加载 ProdClub 扩展导出 Cookie 提交。完整 4 步图文见 [Gemini Pro / Ultra 5x / 20x 选购指南](https://prodclub.party/guides/gemini-pro-ultra/?utm_source=github&utm_medium=docs)。
