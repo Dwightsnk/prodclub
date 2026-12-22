@@ -10,7 +10,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/价格快照核对-2026--12--22-0f766e?style=flat-square" alt="价格核对日期" />
-  <img src="https://img.shields.io/badge/ChatGPT_Plus-¥127.88%2F月-2563eb?style=flat-square" alt="ChatGPT Plus 参考价" />
+  <img src="https://img.shields.io/badge/ChatGPT_Plus-¥126.88%2F月-2563eb?style=flat-square" alt="ChatGPT Plus 参考价" />
   <img src="https://img.shields.io/badge/Gemini_Pro-¥168%2F月-7c3aed?style=flat-square" alt="Gemini Pro 参考价" />
   <img src="https://img.shields.io/badge/Codex_+1_接码-短效¥16.50_%2F_长效¥26.88-059669?style=flat-square" alt="Codex 接码参考价" />
   <img src="https://img.shields.io/badge/License-MIT-475569?style=flat-square" alt="MIT License" />
@@ -26,7 +26,7 @@
   <a href="https://prodclub.ai/r/E6Q49F"><strong>实时报价（E6Q49F）</strong></a>
 </p>
 
-> **3 秒速览（TL;DR）**：ProdClub 支持国内用户通过**支付宝 / USDT（BEP20 / Polygon / TRC20）** 将 ChatGPT Plus / Pro（10x·100 档 / 20x·200 档 / 50x·500 档）与个人 `@gmail.com` **Gemini Pro / Ultra（5x / 20x）** **直接开通到自己的个人账号**——免卡密（CDK）兑换、不换号、不交密码、服务费 `¥0`、30 天售后、未开通前可自助原路退款。常用可复用优惠码：**`E6Q49F`**（核对日 Plus `¥127.88/月`、Pro 10x `¥685.80/月`、Gemini Pro `¥168/月`、Codex 美国 `+1` 接码当前在售短效 `¥16.50` / 长效参考 `¥26.88`）。本仓库同时开源 **macOS / Linux / Windows 跨平台 Codex 排错脚本**与**选型计算器**。
+> **3 秒速览（TL;DR）**：ProdClub 支持国内用户通过**支付宝 / USDT（BEP20 / Polygon / TRC20）** 将 ChatGPT Plus / Pro（10x·100 档 / 20x·200 档 / 50x·500 档）与个人 `@gmail.com` **Gemini Pro / Ultra（5x / 20x）** **直接开通到自己的个人账号**——免卡密（CDK）兑换、不换号、不交密码、服务费 `¥0`、30 天售后、未开通前可自助原路退款。常用可复用优惠码：**`E6Q49F`**（核对日 Plus `¥126.88/月`、Pro 10x `¥685.80/月`、Gemini Pro `¥168/月`、Codex 美国 `+1` 接码当前在售短效 `¥16.50` / 长效参考 `¥26.88`）。本仓库同时开源 **macOS / Linux / Windows 跨平台 Codex 排错脚本**与**选型计算器**。
 
 ---
 
@@ -47,7 +47,7 @@
 
 | 服务档位（含常见口语别名） | 官方标价 | 优惠参考价 | 折合日均 / 周期 | 5 小时短窗口限额 | 典型适用人群 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **ChatGPT Plus** | $20 / 月 | **¥127.88 / 月** | 约 ¥4.3 / 天 | 有（密集使用可能暂停） | 日常问答、写作学习、轻中度 Codex 辅助 |
+| **ChatGPT Plus** | $20 / 月 | **¥126.88 / 月** | 约 ¥4.2 / 天 | 有（密集使用可能暂停） | 日常问答、写作学习、轻中度 Codex 辅助 |
 | **ChatGPT Pro 10x**（Pro 100，原 5x 升级） | $100 / 月 | **¥685.80 / 月** | 约 ¥22.9 / 天 | **无 5 小时限额** | 90% 重度个人开发者与研究者的甜蜜点（10x 周额度） |
 | **ChatGPT Pro 20x**（Pro 200） | $200 / 月 | **¥1,109 / 月** | 约 ¥37.0 / 天 | **无 5 小时限额** | 全天候多仓库 Codex 主力（**单位额度性价比最高**） |
 | **ChatGPT Pro 50x**（Pro 500） | $500 / 月 | **¥3,549 / 月** | 约 ¥118.3 / 天 | **无 5 小时限额** | 极限高并发个人生产力与大规模自动化任务 |

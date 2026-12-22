@@ -1,6 +1,6 @@
 # Codex CLI 全平台安装、订阅直连、接码与限额实战手册
 
-> **核心优势**：用 ChatGPT Plus（`¥127.88/月`）或 Pro（`10x / 20x / 50x`）订阅账号直接登录官方 Codex CLI（`Sign in with ChatGPT`），**消耗订阅自带的 Codex 额度，无需额外充值按 Token 计费的 OpenAI API 余额**。
+> **核心优势**：用 ChatGPT Plus（`¥126.88/月`）或 Pro（`10x / 20x / 50x`）订阅账号直接登录官方 Codex CLI（`Sign in with ChatGPT`），**消耗订阅自带的 Codex 额度，无需额外充值按 Token 计费的 OpenAI API 余额**。
 
 ---
 
@@ -54,7 +54,7 @@ codex --version
 
 ## 四、看懂 Codex 限额：5 小时窗口 vs 周额度
 
-| 维度 | ChatGPT Plus（¥127.88/月） | Pro 10x（¥685.80/月） | Pro 20x（¥1,109/月） | Pro 50x（¥3,549/月） |
+| 维度 | ChatGPT Plus（¥126.88/月） | Pro 10x（¥685.80/月） | Pro 20x（¥1,109/月） | Pro 50x（¥3,549/月） |
 | :--- | :--- | :--- | :--- | :--- |
 | **5 小时短窗口限制** | **有**（密集写代码易触发临时暂停） | **无** | **无** | **无** |
 | **周额度基准** | 1x 基准 | 约 10 倍 Plus | 约 20 倍 Plus | 约 50 倍 Plus |
@@ -70,7 +70,7 @@ codex --version
 | 对比维度 | Codex CLI | Claude Code |
 | :--- | :--- | :--- |
 | **开源透明度** | CLI 本体开源（`openai/codex`） | 闭源官方 CLI |
-| **订阅直连门槛** | ChatGPT Plus（参考价 **¥127.88/月**）即可直连，Pro 10x/20x/50x 平滑扩容 | 需 Claude Pro / Max 订阅或 API 账单，国内支付与风控门槛相对更高 |
+| **订阅直连门槛** | ChatGPT Plus（参考价 **¥126.88/月**）即可直连，Pro 10x/20x/50x 平滑扩容 | 需 Claude Pro / Max 订阅或 API 账单，国内支付与风控门槛相对更高 |
 | **远程 SSH 登录** | 原生支持 `codex login --device-auth` | 需配合终端/浏览器授权流程 |
 | **典型适配场景** | 预算友好入门、大仓库测试/重构、配合 GPT-5 / Pro 推理模型 | 重度偏好 Claude 代码风格与长对话协作的团队 |
 

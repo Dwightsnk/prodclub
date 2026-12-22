@@ -5,7 +5,7 @@
 ## [2026-12-22 v2026.12.5] ChatGPT 与 Gemini 全线参考价下调同步
 
 ### 价格快照同步（优惠码 `E6Q49F`，核对于 2026-12-22）
-- **ChatGPT Plus**：`¥128.88` → **`¥127.88 / 月`**（下调 ¥1.00，官方 $20/月）；
+- **ChatGPT Plus**：`¥128.88` → **`¥126.88 / 月`**（下调 ¥2.00，官方 $20/月）；
 - **ChatGPT Pro 10x**：`¥699` → **`¥685.80 / 月`**（下调 ¥13.20，官方 $100/月）；
 - **ChatGPT Pro 20x**：`¥1,159` → **`¥1,109 / 月`**（下调 ¥50.00，官方 $200/月）；
 - **ChatGPT Pro 50x**：维持 **`¥3,549 / 月`**（官方 $500/月）；
@@ -13,7 +13,7 @@
 - **Gemini Ultra 5x**：`¥859` → **`¥819 / 月`**（下调 ¥40.00，官方 $99/月）；
 - **Gemini Ultra 20x**：`¥1,589` → **`¥1,549 / 月`**（下调 ¥40.00，官方 $199/月）；
 - **Codex 美国 `+1` 接码**：大厅在售短效维持 **`¥16.50 / 份`**（长效参考 `¥26.88 / 份`）；
-- 同步更新 `README.md`、`docs/plans.md`、`docs/step-by-step.md`、`docs/codex-cli.md`、`docs/faq.md` 与离线 [`tools/plan-calculator.html`](tools/plan-calculator.html) 的参考价、预算阈值、日均成本与月差价（Plus → Pro 10x 约 `¥558`，Pro 10x → Pro 20x 为 `¥423.20`）。
+- 同步更新 `README.md`、`docs/plans.md`、`docs/step-by-step.md`、`docs/codex-cli.md`、`docs/faq.md` 与离线 [`tools/plan-calculator.html`](tools/plan-calculator.html) 的参考价、预算阈值、日均成本与月差价（Plus → Pro 10x 约 `¥559`，Pro 10x → Pro 20x 为 `¥423.20`）。
 
 ## [2026-12-21 v2026.12.4] ChatGPT Plus 参考价同步与降智退出静置案例补充
 
