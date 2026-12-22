@@ -2,6 +2,13 @@
 
 本文件记录本仓库的参考价快照同步、工具脚本迭代与排错文档更新。所有价格均为核对当日的静态快照，实时金额以 ProdClub 结算页为准。
 
+## [2026-12-22 v2026.12.6] 补齐转人工英文话术、Windows `.msix` 原包说明与 3 项避坑对比
+
+### 排错与文档增强
+- **Codex「容量不足」转人工英文模板（`docs/troubleshooting.md`）**：新增首轮查账号状态与二轮转接人工支持（Human Support）两段可直接复制的英文工单话术，降低被 AI 机器人自动关单的概率；
+- **Windows 版 Codex 免微软商店直下指引（`docs/codex-cli.md`）**：补充官方签名 `.msix` 原包直下入口与 `Add-AppxPackage -Path` 精简系统离线安装命令；
+- **补齐 3 项高频避坑与决策问答（`docs/plans.md`、`docs/step-by-step.md`、`docs/faq.md` 扩充至 24 问、`README.md`）**：新增低价 ChatGPT Business（原 Team）拼车风险、$8 ChatGPT Go vs Plus 对比、未开通退款与售后边界说明、官方免费账号检测页入口，以及 Gemini 纯新空白 Gmail vs 老号的分层准备提示。
+
 ## [2026-12-22 v2026.12.5] ChatGPT 与 Gemini 全线参考价下调同步
 
 ### 价格快照同步（优惠码 `E6Q49F`，核对于 2026-12-22）

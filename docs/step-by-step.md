@@ -6,7 +6,7 @@
 
 ## 一、下单前必看：哪些账号能充？哪些暂时不能？
 
-在付款前，先花 10 秒核对你的账号状态（也可用本地离线工具 [`../tools/plan-calculator.html`](../tools/plan-calculator.html) 切换至「自检器」一键判断）：
+在付款前，先花 10 秒核对你的账号状态（可用本地离线工具 [`../tools/plan-calculator.html`](../tools/plan-calculator.html) 切换至「自检器」判断；拿不准账号地区是不是菲区或 Session 是否有效，也可在官方 [免费账号检测页](https://prodclub.ai/check) 不下单直接查询）：
 
 ### 可以直接开通
 - **当前无有效订阅的免费个人账号**：Plus / Pro 10x / Pro 20x / Pro 50x 均可，支付宝与 USDT 均支持；
@@ -92,3 +92,4 @@
 - [ChatGPT Plus 怎么升级 Pro？菲区覆盖升级与退差价说明](https://prodclub.party/guides/chatgpt-plus-to-pro/?utm_source=github&utm_medium=docs)
 - [ChatGPT 订阅可以开发票吗？企业报销与 5% 税点说明](https://prodclub.party/guides/chatgpt-invoice/?utm_source=github&utm_medium=docs)
 - [Gemini Pro / Ultra 5x / 20x 个人 Gmail 原号直充 4 步准备教程](https://prodclub.party/guides/gemini-pro-ultra/?utm_source=github&utm_medium=docs)
+- [ProdClub 代充退款和售后边界说明（没充上怎么办、多久到账）](https://prodclub.party/guides/prodclub-refund/?utm_source=github&utm_medium=docs)

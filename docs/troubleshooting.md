@@ -94,6 +94,20 @@
      2. 简述现象及你已完成的基础排查（已查状态页、剩余用量充足、已等待并换模型复测仍复现）；
      3. 如果机器人只给出常规建议且问题仍未解决，明确回复「已按建议排查但问题仍未恢复，请协助升级至人工支持人员（Human Support）进一步调查」，再附上完整报错、打码截图与第 2 步保存的 **Codex 会话 ID**。
    - <sub>注：此方法来自社区实测经验，能提高转入人工复核的概率，但不构成 100% 必转人工保证。</sub>
+   - **可直接复制的英文工单话术模板**：
+     - 第 1 轮（先问账号与访问限制）：
+       ```text
+       Hi, could you please check whether there are any anomalies, security restrictions, or model access limits on my account that could prevent me from using Codex normally?
+       ```
+     - 第 2 轮（排查无效后申请升级人工，发送前替换括号内容）：
+       ```text
+       Thank you, I have already checked status.openai.com, confirmed my Codex usage quota is still available, waited and tested switching models, and disabled third-party proxies, but I still consistently get "Selected model is at capacity. Please try a different model."
+
+       Could you please escalate this ticket to a human support specialist for further investigation?
+       - Time (with timezone): [e.g., 2026-12-22 20:30 UTC+8]
+       - Model & Client Version: [e.g., GPT-6.3 Astra / Codex CLI v0.179.0]
+       - In-app Feedback Session ID: [paste your session ID here]
+       ```
 4. **等待回复期间的正确做法**
    - 暂停不必要的并行任务、自动化脚本与第三方代理工具，切回官方客户端与单一稳定网络；
    - **不要重复提交大量相同工单**，留意绑定邮箱及垃圾邮件文件夹，妥善保存对话记录与工单编号；

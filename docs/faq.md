@@ -1,4 +1,4 @@
-# 全量高频问答（FAQ · 21 问速查）
+# 全量高频问答（FAQ · 24 问速查）
 
 > 核对日期：`2026-12-22`。覆盖购买前核对、Session 安全、封号/降智、菲区与升级退差价、Codex 接码、Gemini 个人 Gmail 直充、续费退款与开票全流程。完整专题文章见在线主站 [AI PASS（prodclub.party）](https://prodclub.party/?utm_source=github&utm_medium=docs)。
 
@@ -84,4 +84,13 @@
 
 ### 21. 选购前有疑问或下单后售后分别找谁？
 - **选购前咨询**（档位选择、优惠码 `E6Q49F`、流程核对）：QQ **`2079651488`**（请勿发送账号密码或 Session）；
-- **已下单交付、退款、退差价与开票**：直接打开邮件里的 ProdClub 订单页联系平台官方客服。
+- **已下单交付、退款、退差价与开票**：直接打开邮件里的 ProdClub 订单页联系平台官方客服（夜间 01:00–08:00 留言次日早 8 点后处理）。
+
+### 22. 市面上几十块钱的 ChatGPT Team / Business 拼车席位靠谱吗？
+**不建议个人为了省钱去买陌生人的低价 Team 拼车。** 官方 Business 至少 2 席起订（月付 $25 / 年付 $20/席），低价拼车常拿试用或高风险卡段建母号，母号风控会全员连坐掉线；而且 Team 工作空间与你的个人空间完全隔离，到期或被移出后记录立刻锁死且不支持合并回个人空间。详见 [Business（Team）vs Plus 避坑指南](https://prodclub.party/guides/chatgpt-team-vs-plus/?utm_source=github&utm_medium=docs)。
+
+### 23. 新出的 $8/月 ChatGPT Go 和 Plus 差在哪？能用来跑 Codex 吗？
+Go 约有免费版 10 倍日常对话额度，但**界面带有广告**，且高阶深度推理、深度研究和 Codex 开发额度受限；写代码、跑 Codex 或希望完全无广告体验，仍建议直接起步选 Plus。详见 [ChatGPT Go 和 Plus 区别](https://prodclub.party/guides/chatgpt-go-vs-plus/?utm_source=github&utm_medium=docs)。
+
+### 24. 没充上钱会不会白付？退款退到哪、多久到账？
+不会。没开通成功的订单要么排查后继续完成开通，要么全额原路退回（0 手续费）。支付宝付款一般在申请后 **24 小时内原路退回**；USDT 付款需带订单号联系客服人工转回原/指定钱包地址。正规退款绝不索要密码、验证码或额外转账。详见 [退款与售后边界说明](https://prodclub.party/guides/prodclub-refund/?utm_source=github&utm_medium=docs)。

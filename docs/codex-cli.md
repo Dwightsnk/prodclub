@@ -20,6 +20,8 @@ codex --version
 ```
 
 > 配套开箱配置模板（`config.toml` 与项目 `AGENTS.md`）见 [`../codex-starter/`](../codex-starter/)。
+>
+> **Windows 桌面版免微软商店直下**：网络正常时建议直接走微软商店（ID `9PLM9XGG6VKS`）；若国内连不上商店或精简版系统缺商店组件，可在 [Windows 版 Codex 官方签名 `.msix` 原包直下页](https://prodclub.ai/download/codex) 直接从微软服务器下载官方原包（支持 x64 / ARM64，安装窗口显示「发布者：OpenAI」，系统自动验签防篡改；双击无响应时在管理员 PowerShell 执行 `Add-AppxPackage -Path <拖入msix文件>`）。切勿下载陌生 `.exe` 魔改安装器。
 
 ---
 

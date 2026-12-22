@@ -55,6 +55,10 @@
 | **稳定性与风控** | 个人独享额度，正常使用稳定 | 依赖来源，黑卡注册易封号 | 一人违规易连坐整号，高峰期抢额度 |
 | **续费方式** | 到期仍可用原号续费，无迁移成本 | 到期常需再换新号 | 换车频繁，稳定性差 |
 
+### 顺手避坑：几十元的 ChatGPT Business（原 Team）拼车 & $8 ChatGPT Go
+- **几十元低价 Team / Business 拼车**：官方 Business 至少 2 席起订（月付 $25 / 年付 $20/席），本身并不比 Plus 便宜；低价拼车常拿试用或高风险卡段开母号，母号风控会全员掉线，而且加入 Team 后聊天记录与个人空间完全隔离，退出即锁死且无法合并回个人空间。详见 [Business（Team）vs Plus 避坑与企业报销](https://prodclub.party/guides/chatgpt-team-vs-plus/?utm_source=github&utm_medium=docs)。
+- **$8/月 ChatGPT Go vs $20 Plus**：Go 约有免费版 10 倍日常对话额度但**带有广告**，且高阶深度推理、深度研究与 Codex 开发额度受限；写代码、跑 Codex 或拒绝广告仍建议起步选 Plus。详见 [ChatGPT Go 和 Plus 区别](https://prodclub.party/guides/chatgpt-go-vs-plus/?utm_source=github&utm_medium=docs)。
+
 ---
 
 ## 四、常见误区：ChatGPT 订阅 ≠ OpenAI API 余额
@@ -75,3 +79,6 @@
 - [ChatGPT 订阅可以开发票吗？企业报销与 5% 税点说明](https://prodclub.party/guides/chatgpt-invoice/?utm_source=github&utm_medium=docs)
 - [ChatGPT 各套餐功能一览：Free、Go、Plus、Pro 与机构版](https://prodclub.party/guides/chatgpt-plus-pro/?utm_source=github&utm_medium=docs)
 - [ChatGPT Plus 包含 API 额度吗？订阅与 API 区别](https://prodclub.party/guides/chatgpt-plus-api/?utm_source=github&utm_medium=docs)
+- [ChatGPT Business（原 Team）vs Plus：低价拼车避坑与企业报销](https://prodclub.party/guides/chatgpt-team-vs-plus/?utm_source=github&utm_medium=docs)
+- [ChatGPT Go（$8/月）和 Plus 区别是什么](https://prodclub.party/guides/chatgpt-go-vs-plus/?utm_source=github&utm_medium=docs)
+- [ProdClub 代充退款和售后边界说明](https://prodclub.party/guides/prodclub-refund/?utm_source=github&utm_medium=docs)
