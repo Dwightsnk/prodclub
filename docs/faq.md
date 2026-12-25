@@ -1,6 +1,6 @@
 # 全量高频问答（FAQ · 24 问速查）
 
-> 核对日期：`2026-12-22`。覆盖购买前核对、Session 安全、封号/降智、菲区与升级退差价、Codex 接码、Gemini 个人 Gmail 直充、续费退款与开票全流程。完整专题文章见在线主站 [AI PASS（prodclub.party）](https://prodclub.party/?utm_source=github&utm_medium=docs)。
+> 核对日期：`2026-12-25`。覆盖购买前核对、Session 安全、封号/降智、菲区与升级退差价、Codex 接码、Gemini 个人 Gmail 直充、续费退款与开票全流程。完整专题文章见在线主站 [AI PASS（prodclub.party）](https://prodclub.party/?utm_source=github&utm_medium=docs)。
 
 ---
 
@@ -35,7 +35,7 @@
 「菲区」仅指开通订阅时走的结算地区，开通后的会员权益与官网直充一致。**日常使用时完全不需要挂菲律宾节点**，正常干净地区节点均可使用。
 
 ### 8. 已经有 Plus 了，能直接升级到 Pro 10x / 20x / 50x 吗？
-- **菲区 Plus / 低档 Pro + 支付宝付款**：可直接覆盖升级到更高档 Pro，无需等到期——**之前在 ProdClub 充值的订单，升级成功后支付宝自动原路退差价**（无需手动申请）；之前在其他渠道充值的菲区订阅，升级后带新订单号联系 QQ `2079651488` 协助提交审核（也可联系平台客服），审核通过后同样原路退差价；
+- **菲区 Plus / 低档 Pro + 支付宝付款**：可直接覆盖升级到更高档 Pro，无需等到期——**无论原来的菲区订阅是在 ProdClub 还是在其他平台订的，只要在 ProdClub 成功升级 Pro，系统都会自动原路退差价，无需申请、无需联系客服**（具体金额以官方核算为准）；
 - **非菲区 Plus 或 USDT 付款**：需先取消原渠道自动续费，等当前周期结束恢复免费版后再开通 Pro。
 
 ### 9. 为什么需要免卡密直充？和买 CDK 卡密兑换有什么区别？
@@ -83,7 +83,7 @@
 **步骤比 ChatGPT 繁琐，怕麻烦或不了解的不建议入手。** 按 ProdClub 官方教程，需使用普通个人 `@gmail.com` 账号（非 Workspace / 监护号，且无生效中的 Google One / Gemini 订阅、无其他地区家庭组或旧 Play 余额），开通前要在电脑端核对 Play 验证偏好、删除/关闭旧 Google 付款资料（留空即可，不要自己新建美区资料），并在 Chrome / Edge 开发者模式加载 ProdClub 扩展导出 Cookie 提交。完整 4 步图文见 [Gemini Pro / Ultra 5x / 20x 选购指南](https://prodclub.party/guides/gemini-pro-ultra/?utm_source=github&utm_medium=docs)。
 
 ### 21. 选购前有疑问或下单后售后分别找谁？
-- **选购前咨询 / 别家升级审核协助**（档位选择、优惠码 `E6Q49F`、流程核对、以及之前在别家充过菲区 Plus 升级 Pro 需协助提交退差价审核）：QQ **`2079651488`**（请勿发送账号密码或 Session）；
+- **选购前咨询**（档位选择、优惠码 `E6Q49F`、流程核对与卡点协助）：QQ **`2079651488`**（请勿发送账号密码或 Session）；
 - **已下单交付、未开通退款、开票与掉订阅售后**：直接打开邮件里的 ProdClub 订单页联系平台官方客服（夜间 01:00–08:00 留言次日早 8 点后处理）。
 
 ### 22. 市面上几十块钱的 ChatGPT Team / Business 拼车席位靠谱吗？
