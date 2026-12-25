@@ -15,13 +15,13 @@
 | **ChatGPT Pro 50x**（Pro 500） | $500 / 月 | **¥3,549 / 月** | 约 ¥118.3 | **无 5 小时限额** | 约 50 倍 Plus | 自有账号直充（免卡密） |
 | **Codex 美国 +1 短效接码** | — | **¥16.50 / 份** | — | — | 当前大厅在售 | 未收码或换号不收费，与长效按供应切换 |
 | **Codex 美国 +1 长效接码** | — | **¥26.88 / 份** | — | — | 有效期 21–30 天 | 仅收 OpenAI 短信验证码（可反复收码） |
-| **Gemini Pro** | $20 / 月 | **¥168 / 月** | 约 ¥5.6 | — | 5 TB 云盘 + YouTube Lite | 个人 `@gmail.com` 原号直充（步骤较多） |
-| **Gemini Ultra 5x** | $99 / 月 | **¥819 / 月** | 约 ¥27.3 | — | 5x 额度 + 20 TB + 家庭版 YouTube | 个人 `@gmail.com` 原号直充（步骤较多） |
-| **Gemini Ultra 20x** | $199 / 月 | **¥1,549 / 月** | 约 ¥51.6 | — | 20x 顶配 + 30 TB + 最高优先级 | 个人 `@gmail.com` 原号直充（步骤较多） |
+| **Gemini Pro** | $20 / 月 | **¥168 / 月** | 约 ¥5.6 | — | 5 TB 云盘 + YouTube Lite | 个人 `@gmail.com` 原号直充 |
+| **Gemini Ultra 5x** | $99 / 月 | **¥819 / 月** | 约 ¥27.3 | — | 5x 额度 + 20 TB + 家庭版 YouTube | 个人 `@gmail.com` 原号直充 |
+| **Gemini Ultra 20x** | $199 / 月 | **¥1,549 / 月** | 约 ¥51.6 | — | 20x 顶配 + 30 TB + 最高优先级 | 个人 `@gmail.com` 原号直充 |
 
 > 查看实时报价入口：[ProdClub 优惠入口（`E6Q49F`）](https://prodclub.ai/r/E6Q49F)
 >
-> **Gemini 提示**：开通需普通个人 `@gmail.com`（无生效订阅 / 外区家庭组 / 旧 Play 余额），且需在电脑清旧付款资料、加载插件导出 Cookie，**步骤比 ChatGPT 繁琐，怕麻烦或不了解的不建议入手**。详见 [Gemini Pro / Ultra 5x / 20x 选购与 4 步准备教程](https://prodclub.party/guides/gemini-pro-ultra/?utm_source=github&utm_medium=docs)。
+> **Gemini 提示**：开通使用普通个人 `@gmail.com`（无生效订阅 / 外区家庭组 / 旧 Play 余额），无需交密码。空白新号几分钟即可直充；老号在电脑端清旧付款资料并用扩展导出 Cookie 提交即可自动开通（30 天质保）。详见 [Gemini Pro / Ultra 5x / 20x 选购与 4 步准备教程](https://prodclub.party/guides/gemini-pro-ultra/?utm_source=github&utm_medium=docs)。
 
 ---
 

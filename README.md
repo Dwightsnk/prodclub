@@ -1,5 +1,9 @@
 <p align="center">
-  <img src="assets/banner.png" alt="ProdClub Guide & Codex Toolkit — ChatGPT Plus/Pro 与 Gemini 选型、跨平台 Codex CLI 排错脚本与自有号免卡密直充指南" width="100%" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/banner.png" />
+    <img src="assets/banner.png" alt="ProdClub Guide & Codex Toolkit — ChatGPT Plus/Pro 与 Gemini 选型、跨平台 Codex CLI 排错脚本与自有号免卡密直充指南" width="100%" />
+  </picture>
 </p>
 
 <h1 align="center">ProdClub Guide &amp; Codex Toolkit</h1>
@@ -9,11 +13,11 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/价格快照核对-2026--12--22-0f766e?style=flat-square" alt="价格核对日期" />
-  <img src="https://img.shields.io/badge/ChatGPT_Plus-¥126.88%2F月-2563eb?style=flat-square" alt="ChatGPT Plus 参考价" />
-  <img src="https://img.shields.io/badge/Gemini_Pro-¥168%2F月-7c3aed?style=flat-square" alt="Gemini Pro 参考价" />
-  <img src="https://img.shields.io/badge/Codex_+1_接码-短效¥16.50_%2F_长效¥26.88-059669?style=flat-square" alt="Codex 接码参考价" />
-  <img src="https://img.shields.io/badge/License-MIT-475569?style=flat-square" alt="MIT License" />
+  <img src="https://img.shields.io/badge/价格快照核对-2026--12--22-1f6b4c?style=flat-square&labelColor=1f2328" alt="价格核对日期" />
+  <img src="https://img.shields.io/badge/ChatGPT_Plus-¥126.88%2F月-3b4252?style=flat-square&labelColor=1f2328" alt="ChatGPT Plus 参考价" />
+  <img src="https://img.shields.io/badge/Gemini_Pro-¥168%2F月-3b4252?style=flat-square&labelColor=1f2328" alt="Gemini Pro 参考价" />
+  <img src="https://img.shields.io/badge/Codex_+1_接码-短效¥16.50_%2F_长效¥26.88-3b4252?style=flat-square&labelColor=1f2328" alt="Codex 接码参考价" />
+  <img src="https://img.shields.io/badge/License-MIT-4b5563?style=flat-square&labelColor=1f2328" alt="MIT License" />
 </p>
 
 <p align="center">
@@ -57,7 +61,7 @@
 | **Gemini Ultra 5x** | $99 / 月 | **¥819 / 月** | 约 ¥27.3 / 天 | — | 5x 额度 + Gemini 4 Carbon + 20 TB 云盘 + 家庭版 YouTube |
 | **Gemini Ultra 20x** | $199 / 月 | **¥1,549 / 月** | 约 ¥51.6 / 天 | — | 20x 顶配额度 + 30 TB 云盘 + 最高优先级通道 |
 
-> **Gemini 购买前透明说明**：需使用普通个人 `@gmail.com` 账号（非 Workspace / 监护号，且当前无生效中的 Google One / Gemini 订阅、无外区家庭组或旧 Play 余额）。**从未消费过的纯新空白 Gmail** 省去清旧卡步骤、几分钟即可走完；有过消费记录的老号需在电脑端清空旧 Google 付款资料并用扩展导出 Cookie（怕麻烦建议先看教程再决定）。完整 4 步准备教程见 [Gemini Pro / Ultra 5x / 20x 选购指南](https://prodclub.party/guides/gemini-pro-ultra/?utm_source=github&utm_medium=readme)。
+> **Gemini 开通说明**：需使用普通个人 `@gmail.com` 账号（非 Workspace / 监护号，且当前无生效中的 Google One / Gemini 订阅、无外区家庭组或旧 Play 余额），无需交密码。**从未消费过的纯新空白 Gmail** 省去清旧卡步骤、几分钟即可直充；**有过消费记录的老号**在电脑端按步骤清空旧 Google 付款资料并导出 Cookie 提交即可自动开通（享 30 天质保）。完整 4 步准备教程见 [Gemini Pro / Ultra 5x / 20x 选购指南](https://prodclub.party/guides/gemini-pro-ultra/?utm_source=github&utm_medium=readme)。
 >
 > 不确定 ChatGPT 选哪一档？无需下载，直接打开 [**在线选型计算器 & 账号可充自检器**](https://prodclub.party/resources/plan-calculator/?utm_source=github&utm_medium=readme)（开源离线源码见 [`tools/plan-calculator.html`](tools/plan-calculator.html)）；深度对比见 [`docs/plans.md`](docs/plans.md)。
 

@@ -80,7 +80,7 @@
 90% 从 Plus 升级上来的个人重度用户选 **Pro 10x（¥685.80/月）** 即可享受无 5 小时限额 + 10 倍周额度（原 5x 升级）；如果用 10x 依然周中见底，**Pro 20x（¥1,109/月）** 额度翻倍仅多 ¥423.20，单位额度性价比最高。可直接用本仓库的离线工具 [`../tools/plan-calculator.html`](../tools/plan-calculator.html) 测算。
 
 ### 20. Gemini Pro / Ultra 直充有什么门槛？和 ChatGPT 流程一样吗？
-**步骤比 ChatGPT 繁琐，怕麻烦或不了解的不建议入手。** 按 ProdClub 官方教程，需使用普通个人 `@gmail.com` 账号（非 Workspace / 监护号，且无生效中的 Google One / Gemini 订阅、无其他地区家庭组或旧 Play 余额），开通前要在电脑端核对 Play 验证偏好、删除/关闭旧 Google 付款资料（留空即可，不要自己新建美区资料），并在 Chrome / Edge 开发者模式加载 ProdClub 扩展导出 Cookie 提交。完整 4 步图文见 [Gemini Pro / Ultra 5x / 20x 选购指南](https://prodclub.party/guides/gemini-pro-ultra/?utm_source=github&utm_medium=docs)。
+使用普通个人 `@gmail.com` 账号即可原号直充、无需交密码（非 Workspace / 监护号，且无生效中的 Google One / Gemini 订阅、无其他地区家庭组或旧 Play 余额）。**从未消费过的纯新空白 Gmail** 几分钟即可走完；**有过消费记录的老号**开通前按指引在电脑端核对 Play 验证偏好、删除/关闭旧 Google 付款资料（留空即可，不要自己新建美区资料），并在 Chrome / Edge 加载 ProdClub 扩展一键导出 Cookie 提交即可自动开通（30 天质保）。完整 4 步图文见 [Gemini Pro / Ultra 5x / 20x 选购指南](https://prodclub.party/guides/gemini-pro-ultra/?utm_source=github&utm_medium=docs)。
 
 ### 21. 选购前有疑问或下单后售后分别找谁？
 - **选购前咨询**（档位选择、优惠码 `E6Q49F`、流程核对与卡点协助）：QQ **`2079651488`**（请勿发送账号密码或 Session）；
