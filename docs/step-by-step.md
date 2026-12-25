@@ -6,7 +6,7 @@
 
 ## 一、下单前必看：哪些账号能充？哪些暂时不能？
 
-在付款前，先花 10 秒核对你的账号状态（可用本地离线工具 [`../tools/plan-calculator.html`](../tools/plan-calculator.html) 切换至「自检器」判断；拿不准账号地区是不是菲区或 Session 是否有效，也可在官方 [免费账号检测页](https://prodclub.ai/check) 不下单直接查询）：
+在付款前，先花 10 秒核对你的账号状态（可用本地离线工具 [`../tools/plan-calculator.html`](../tools/plan-calculator.html) 切换至「自检器」判断；拿不准账号地区是不是菲区或 Session 是否有效，也可在官方 [免费账号检测页](https://prodclub.ai/check) 不下单直接查询，测完记得返回点带码入口或结算页填 `E6Q49F`）：
 
 ### 可以直接开通
 - **当前无有效订阅的免费个人账号**：Plus / Pro 10x / Pro 20x / Pro 50x 均可，支付宝与 USDT 均支持；
