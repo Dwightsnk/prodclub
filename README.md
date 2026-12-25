@@ -13,15 +13,15 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/价格快照核对-2026--12--22-1f6b4c?style=flat-square&labelColor=1f2328" alt="价格核对日期" />
-  <img src="https://img.shields.io/badge/ChatGPT_Plus-¥126.88%2F月-3b4252?style=flat-square&labelColor=1f2328" alt="ChatGPT Plus 参考价" />
+  <img src="https://img.shields.io/badge/价格快照核对-2026--12--26-1f6b4c?style=flat-square&labelColor=1f2328" alt="价格核对日期" />
+  <img src="https://img.shields.io/badge/ChatGPT_Plus-¥128.88%2F月-3b4252?style=flat-square&labelColor=1f2328" alt="ChatGPT Plus 参考价" />
   <img src="https://img.shields.io/badge/Gemini_Pro-¥168%2F月-3b4252?style=flat-square&labelColor=1f2328" alt="Gemini Pro 参考价" />
   <img src="https://img.shields.io/badge/Codex_+1_接码-短效¥16.50_%2F_长效¥26.88-3b4252?style=flat-square&labelColor=1f2328" alt="Codex 接码参考价" />
   <img src="https://img.shields.io/badge/License-MIT-4b5563?style=flat-square&labelColor=1f2328" alt="MIT License" />
 </p>
 
 <p align="center">
-  <a href="#一最新全档位参考价格核对于-2026-12-22"><strong>最新价格表</strong></a> ·
+  <a href="#一最新全档位参考价格核对于-2026-12-26"><strong>最新价格表</strong></a> ·
   <a href="#二12-秒看懂免卡密直充全流程"><strong>动图教程</strong></a> ·
   <a href="#三3-秒判断我的账号能不能充"><strong>可充自检</strong></a> ·
   <a href="#四跨平台开源工具箱macos--linux--windows"><strong>排错脚本</strong></a> ·
@@ -30,7 +30,7 @@
   <a href="https://prodclub.ai/r/E6Q49F"><strong>实时报价（E6Q49F）</strong></a>
 </p>
 
-> **3 秒速览（TL;DR）**：ProdClub 支持国内用户通过**支付宝 / USDT（BEP20 / Polygon / TRC20）** 将 ChatGPT Plus / Pro（10x·100 档 / 20x·200 档 / 50x·500 档）与个人 `@gmail.com` **Gemini Pro / Ultra（5x / 20x）** **直接开通到自己的个人账号**——免卡密（CDK）兑换、不换号、不交密码、服务费 `¥0`、30 天售后、未开通前可自助原路退款（开通生效后不支持无理由退款）。常用可复用优惠码：**`E6Q49F`**（核对日 Plus `¥126.88/月`、Pro 10x `¥685.80/月`、Gemini Pro `¥168/月`、Codex 美国 `+1` 接码当前在售短效 `¥16.50` / 长效参考 `¥26.88`）。本仓库同时开源 **macOS / Linux / Windows 跨平台 Codex 排错脚本**与**选型计算器**。
+> **3 秒速览（TL;DR）**：ProdClub 支持国内用户通过**支付宝 / USDT（BEP20 / Polygon / TRC20）** 将 ChatGPT Plus / Pro（10x·100 档 / 20x·200 档 / 50x·500 档）与个人 `@gmail.com` **Gemini Pro / Ultra（5x / 20x）** **直接开通到自己的个人账号**——免卡密（CDK）兑换、不换号、不交密码、服务费 `¥0`、30 天售后、未开通前可自助原路退款（开通生效后不支持无理由退款）。常用可复用优惠码：**`E6Q49F`**（核对日 Plus `¥128.88/月`、Pro 10x `¥685.80/月`、Gemini Pro `¥168/月`、Codex 美国 `+1` 接码当前在售短效 `¥16.50` / 长效参考 `¥26.88`）。本仓库同时开源 **macOS / Linux / Windows 跨平台 Codex 排错脚本**与**选型计算器**。
 
 ---
 
@@ -45,13 +45,13 @@
 
 ---
 
-## 一、最新全档位参考价格（核对于 2026-12-22）
+## 一、最新全档位参考价格（核对于 2026-12-26）
 
 以下为使用优惠码 **`E6Q49F`** 时的参考价快照，平台服务费 `¥0`，支持**支付宝人民币付款**（部分档位支持 USDT BEP20 / Polygon / TRC20）。实际结算金额、接码在售规格与售后条款以 [ProdClub 结算页（E6Q49F）](https://prodclub.ai/r/E6Q49F) 实时显示为准；历史记录见 [`CHANGELOG.md`](CHANGELOG.md)。
 
 | 服务档位（含常见口语别名） | 官方标价 | 优惠参考价 | 折合日均 / 周期 | 5 小时短窗口限额 | 典型适用人群 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **ChatGPT Plus** | $20 / 月 | **¥126.88 / 月** | 约 ¥4.2 / 天 | 有（密集使用可能暂停） | 日常问答、写作学习、轻中度 Codex 辅助 |
+| **ChatGPT Plus** | $20 / 月 | **¥128.88 / 月** | 约 ¥4.3 / 天 | 有（密集使用可能暂停） | 日常问答、写作学习、轻中度 Codex 辅助 |
 | **ChatGPT Pro 10x**（Pro 100，原 5x 升级） | $100 / 月 | **¥685.80 / 月** | 约 ¥22.9 / 天 | **无 5 小时限额** | 90% 重度个人开发者与研究者的甜蜜点（10x 周额度） |
 | **ChatGPT Pro 20x**（Pro 200） | $200 / 月 | **¥1,109 / 月** | 约 ¥37.0 / 天 | **无 5 小时限额** | 全天候多仓库 Codex 主力（**单位额度性价比最高**） |
 | **ChatGPT Pro 50x**（Pro 500） | $500 / 月 | **¥3,549 / 月** | 约 ¥118.3 / 天 | **无 5 小时限额** | 极限高并发个人生产力与大规模自动化任务 |

@@ -2,6 +2,13 @@
 
 本文件记录本仓库的参考价快照同步、工具脚本迭代与排错文档更新。所有价格均为核对当日的静态快照，实时金额以 ProdClub 结算页为准。
 
+## [2026-12-26 v2026.12.9] ChatGPT Plus 参考价同步（¥128.88/月）
+
+### 价格快照同步（优惠码 `E6Q49F`，核对于 2026-12-26）
+- **ChatGPT Plus**：`¥126.88` → **`¥128.88 / 月`**（上调 ¥2.00，官方 $20/月）；
+- ChatGPT Pro（10x `¥685.80` / 20x `¥1,109` / 50x `¥3,549`）、Gemini（Pro `¥168` / Ultra 5x `¥819` / Ultra 20x `¥1,549`）与 Codex 美国 `+1` 接码（在售短效 `¥16.50` / 长效参考 `¥26.88`）维持不变；
+- 同步更新 `README.md`、`docs/plans.md`、`docs/step-by-step.md`、`docs/codex-cli.md`、`docs/faq.md` 与离线 [`tools/plan-calculator.html`](tools/plan-calculator.html) 的 Plus 参考价、日均折算（`¥4.30`）与 Pro 10x 差价（约 `¥557/月`）。
+
 ## [2026-12-25 v2026.12.8] 同步官方 12 月 23 日新规：跨平台菲区 Plus 升级 Pro 全自动原路退差价
 
 ### 规则与文案同步

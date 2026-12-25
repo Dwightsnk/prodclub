@@ -255,8 +255,8 @@
       </div>
 
       <div class="stats">
-        <div class="stat"><small>参考月费</small><strong id="rec-price">¥126.88</strong></div>
-        <div class="stat"><small>折合日均</small><strong id="rec-daily">¥4.23</strong></div>
+        <div class="stat"><small>参考月费</small><strong id="rec-price">¥128.88</strong></div>
+        <div class="stat"><small>折合日均</small><strong id="rec-daily">¥4.30</strong></div>
         <div class="stat"><small>官方标价</small><strong id="rec-official">$20/月</strong></div>
       </div>
 
@@ -333,14 +333,14 @@
   </section>
 
   <footer>
-    价格为 2026-12-22 核对快照，实际支付、接码在售规格与售后条款以 ProdClub 结算页为准 · 选购前咨询 QQ 2079651488 ·
+    价格为 2026-12-26 核对快照，实际支付、接码在售规格与售后条款以 ProdClub 结算页为准 · 选购前咨询 QQ 2079651488 ·
     <a href="https://prodclub.party/?utm_source=github&utm_medium=calculator" target="_blank" rel="noopener noreferrer">AI PASS 在线指南</a>
   </footer>
 </div>
 
 <script>
 const TIERS = [
-  { id: 'plus',  name: 'ChatGPT Plus',    official: '$20/月',  price: 126.88, limit5h: '有（短窗口）', mult: '1x' },
+  { id: 'plus',  name: 'ChatGPT Plus',    official: '$20/月',  price: 128.88, limit5h: '有（短窗口）', mult: '1x' },
   { id: 'pro10', name: 'ChatGPT Pro 10x', official: '$100/月', price: 685.8,  limit5h: '无 5h 限额',  mult: '10x' },
   { id: 'pro20', name: 'ChatGPT Pro 20x', official: '$200/月', price: 1109,   limit5h: '无 5h 限额',  mult: '20x' },
   { id: 'pro50', name: 'ChatGPT Pro 50x', official: '$500/月', price: 3549,   limit5h: '无 5h 限额',  mult: '50x' },
@@ -412,7 +412,7 @@ function renderCalc() {
       reason = 'Pro 10x 取消了 Plus 的 5 小时短窗口限制，并提供约 10 倍周额度，是重度开发者的甜蜜点。';
     } else {
       rec = TIERS[0];
-      reason = '当前预算优先选择 Plus（¥126.88），如后续频繁撞 5 小时限额再升级 Pro 10x。';
+      reason = '当前预算优先选择 Plus（¥128.88），如后续频繁撞 5 小时限额再升级 Pro 10x。';
     }
   } else if (state.limit === 'often' || (state.limit === 'sometimes' && state.hours >= 4)) {
     if (state.budget >= 685.8) {
@@ -436,7 +436,7 @@ function renderCalc() {
   const notes = [
     `订阅直连 Codex CLI（Sign in with ChatGPT）直接消耗套餐额度，无需另充 OpenAI API 余额。`,
     rec.id === 'plus'
-      ? `如果连续两周触发 3 次以上 5 小时限额，再升级 Pro 10x（差价约 ¥559/月）最划算。`
+      ? `如果连续两周触发 3 次以上 5 小时限额，再升级 Pro 10x（差价约 ¥557/月）最划算。`
       : `从 Pro 10x 升到 Pro 20x 仅多 ¥423.20，但周额度翻倍，适合用完 10x 的重度用户。`,
   ];
   if (extraSms) {
