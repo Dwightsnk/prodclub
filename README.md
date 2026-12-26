@@ -71,39 +71,72 @@
 
 自有账号直充**无需购买卡密（CDK）再去第三方网站手动核销**，也**不需要交出账号密码**，在同一个订单页提交一次一次性 Session，通常 **1–2 分钟** 自动开通完成。
 
-<sub>注：以下动图与步骤图均基于真实流程绘制的<strong>脱敏 1:1 界面示意图</strong>（订单号、邮箱、二维码与 Session 均为虚构占位数据），实时界面与报价以官方订单页为准。</sub>
+<sub>注：以下动图与步骤图均为与主站同源的双主题（冰川白玉 / 曜石水银）<strong>脱敏 1:1 流程示意图</strong>——画面中展示的 ¥168 / ¥800 等均为<strong>官方原价示例</strong>（经带码 <code>E6Q49F</code> 进入结算页自动享折），订单号、邮箱、二维码与 Session 均为虚构占位数据。</sub>
 
 <p align="center">
-  <img src="assets/walkthrough.gif" alt="ProdClub 免卡密直充 5 步循环动图示意" width="100%" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/walkthrough-dark.gif" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/walkthrough.gif" />
+    <img src="assets/walkthrough.gif" alt="ProdClub 免卡密直充 5 步循环动图示意（官方原价示例）" width="100%" />
+  </picture>
 </p>
 
 > 想自己动手点一遍？可访问在线主站体验完整交互版：[prodclub.party 1:1 交互演示](https://prodclub.party/?utm_source=github&utm_medium=readme)
 
 <details>
-<summary><strong>点击展开：5 张 Retina 高清分步静图（支持放大细看每一步）</strong></summary>
+<summary><strong>点击展开：5 张 Retina 高清分步静图（支持随 GitHub 明暗主题自动切换）</strong></summary>
 
-#### 第 1 步：核对优惠码 `E6Q49F` 与实时报价，选择档位
-![Step 1 选择档位与核对优惠码](assets/step-1-plans.png)
+#### 第 1 步：在资源大厅挑选套餐（画面为官方原价示例，经带码 `E6Q49F` 结算页自动享折）
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/step-1-plans-dark.png" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/step-1-plans.png" />
+  <img src="assets/step-1-plans.png" alt="Step 1 选择档位与官方原价示例" width="100%" />
+</picture>
 
 #### 第 2 步：核对买家须知与 30 天售后条款，填写常用邮箱（免注册）
-![Step 2 核对售后条款并填邮箱下单](assets/step-2-order.png)
 
-#### 第 3 步：使用支付宝或 USDT 扫码付款（服务费 ¥0）
-![Step 3 扫码付款](assets/step-3-pay.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/step-2-order-dark.png" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/step-2-order.png" />
+  <img src="assets/step-2-order.png" alt="Step 2 核对售后条款并填邮箱下单" width="100%" />
+</picture>
 
-#### 第 4 步：获取并粘贴一次性 Session（不交密码 · 未开通可点「申请退款」）
-在浏览器登录自己的 ChatGPT 账号后，打开 `https://chatgpt.com/api/auth/session`，按 `Ctrl + A`（macOS 为 `⌘ + A`）全选整页 JSON 复制，粘贴回订单页提交：
-![Step 4 提交一次性 Session 或申请退款](assets/step-4-session.png)
+#### 第 3 步：使用支付宝或 USDT 扫码付款（服务费 ¥0，付完自动推进）
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/step-3-pay-dark.png" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/step-3-pay.png" />
+  <img src="assets/step-3-pay.png" alt="Step 3 扫码付款与收款回执" width="100%" />
+</picture>
+
+#### 第 4 步：获取并粘贴一次性 Session（不交密码 · 未开通前随时可点「申请退款」）
+在浏览器登录自己的 ChatGPT 账号后，打开 `https://chatgpt.com/api/auth/session`，按 `Ctrl + A`（macOS 为 `⌘ + A`）全选整页 JSON 复制，粘贴回订单页自动识别邮箱并提交：
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/step-4-session-dark.png" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/step-4-session.png" />
+  <img src="assets/step-4-session.png" alt="Step 4 提交一次性 Session 或申请退款" width="100%" />
+</picture>
 
 #### 第 5 步：约 1–2 分钟自动完成，原账号聊天记录与设置全部保留
-![Step 5 自动开通完成](assets/step-5-done.png)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/step-5-done-dark.png" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/step-5-done.png" />
+  <img src="assets/step-5-done.png" alt="Step 5 自动开通完成与会员开通回执" width="100%" />
+</picture>
 
 </details>
 
 ### 第 4 步高频避坑：Session 复制正误 3 秒对照
 
 <p align="center">
-  <img src="assets/session-check.png" alt="chatgpt.com/api/auth/session 复制正误 3 秒对照卡" width="100%" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/session-check-dark.png" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/session-check.png" />
+    <img src="assets/session-check.png" alt="chatgpt.com/api/auth/session 复制正误 3 秒对照卡" width="100%" />
+  </picture>
 </p>
 
 ### 为什么不交密码也能安全直充？（Session 一次性边界）

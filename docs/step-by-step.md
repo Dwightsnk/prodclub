@@ -25,25 +25,37 @@
 
 ## 二、图文 5 步全流程
 
-> 注：以下步骤图均基于真实流程绘制的**脱敏 1:1 界面示意图**（订单号、邮箱、二维码与 Session 均为虚构占位数据），实际界面以实时订单页为准。
+> 注：以下步骤图均为与主站同源的双主题（冰川白玉 / 曜石水银）**脱敏 1:1 流程示意图**——画面中展示的 `¥168 / ¥800` 等均为**官方原价示例**（实际经带码 `E6Q49F` 进入结算页自动享折），订单号、邮箱、二维码与 Session 均为虚构占位数据，实时界面与报价以官方订单页为准。
 
 ### 第 1 步：核对优惠码与实时报价，选择档位
 
 通过优惠入口确认页面已带入优惠码 **`E6Q49F`**，核对最新人民币参考价（当前快照 ChatGPT Plus `¥128.88` / Pro 10x `¥685.80` / Pro 20x `¥1,109` / Pro 50x `¥3,549` / Codex 接码短效 `¥16.50`·长效 `¥26.88` / Gemini Pro `¥168`·Ultra 5x `¥819`·Ultra 20x `¥1,549`）与「可开发票」标记：
 
-![Step 1 选档位与核对优惠码](../assets/step-1-plans.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/step-1-plans-dark.png" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/step-1-plans.png" />
+  <img src="../assets/step-1-plans.png" alt="Step 1 选档位与官方原价示例" width="100%" />
+</picture>
 
 ### 第 2 步：阅读买家须知与 30 天售后条款，填写常用邮箱
 
 点开目标套餐后，务必先确认左侧的**买家须知**（支付宝与 USDT 差异）和**售后条款**（30 天售后 / 未开通可退），在右侧填写**你本人能正常收信的常用邮箱**（无需注册平台账号，订单链接与售后凭证都会发到这个邮箱）：
 
-![Step 2 核对条款并填邮箱下单](../assets/step-2-order.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/step-2-order-dark.png" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/step-2-order.png" />
+  <img src="../assets/step-2-order.png" alt="Step 2 核对条款并填邮箱下单" width="100%" />
+</picture>
 
 ### 第 3 步：支付宝或 USDT 扫码付款（服务费 ¥0）
 
 提交订单后生成专属订单号，支持**支付宝人民币扫码**（部分档位支持 USDT BEP20 / Polygon / TRC20）。收款码通常 20 分钟内有效，付款完成后页面会自动推进，无需手动刷新：
 
-![Step 3 扫码付款](../assets/step-3-pay.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/step-3-pay-dark.png" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/step-3-pay.png" />
+  <img src="../assets/step-3-pay.png" alt="Step 3 扫码付款与收款回执" width="100%" />
+</picture>
 
 ### 第 4 步：获取并粘贴一次性 Session（不交密码）
 
@@ -53,20 +65,33 @@
    https://chatgpt.com/api/auth/session
    ```
 3. 页面会显示一整段很长的 JSON 文本（占满一页属正常现象），按 `Ctrl + A`（macOS 按 `⌘ + A`）**全选并复制**（切勿只复制一半）；
-4. 回到 ProdClub 订单页粘贴到 Session 输入框，点击「提交并开通」。
+4. 回到 ProdClub 订单页粘贴到 Session 输入框，系统会自动识别出你的账号邮箱，确认无误后点击「提交并开通」。
 
 > **退款边界（先看清再提交）**：付款后尚未开通成功前，不想继续可直接点订单页右侧的「申请退款」，全额原路退回付款账户（支付宝一般 24 小时内到账）；**订阅一旦充值生效到个人账号，即不支持无理由退款或换绑账号**（生效后享 30 天订阅异常售后）。
 
-![Step 4 提交一次性 Session 或申请退款](../assets/step-4-session.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/step-4-session-dark.png" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/step-4-session.png" />
+  <img src="../assets/step-4-session.png" alt="Step 4 提交一次性 Session 或申请退款" width="100%" />
+</picture>
 
-> **提交前 3 秒核对（常见复制失败对照）**：
-> ![Session 复制正误 3 秒对照卡](../assets/session-check.png)
+**提交前 3 秒核对（常见复制失败对照）：**
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/session-check-dark.png" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/session-check.png" />
+  <img src="../assets/session-check.png" alt="Session 复制正误 3 秒对照卡" width="100%" />
+</picture>
 
 ### 第 5 步：等待 1–2 分钟自动完成
 
 提交后订单页实时显示开通进度（偶尔需要按提示完成一次安全校验）。看到「开通完成」后，刷新 ChatGPT 官网即可看到会员状态已生效，**原有历史对话、Memory 与设置全部原样保留**：
 
-![Step 5 自动开通完成](../assets/step-5-done.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/step-5-done-dark.png" />
+  <source media="(prefers-color-scheme: light)" srcset="../assets/step-5-done.png" />
+  <img src="../assets/step-5-done.png" alt="Step 5 自动开通完成与会员开通回执" width="100%" />
+</picture>
 
 > 想看完整动态交互过程，可访问在线主站的 1:1 交互演示：[AI PASS「看看怎么买」](https://prodclub.party/?utm_source=github&utm_medium=docs)
 
