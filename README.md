@@ -41,7 +41,7 @@
 | **最新价表与 Pro / Gemini 选型** | 覆盖 ChatGPT Plus、Pro 10x / 20x / 50x、Gemini Pro / Ultra 三档与 Codex `+1` 接码核对快照 | [在线计算器](https://prodclub.party/resources/plan-calculator/?utm_source=github&utm_medium=readme) · [`tools/plan-calculator.html`](tools/plan-calculator.html) |
 | **Codex 跨平台自检脚本** | 一键排查出口地区与时区偏差（防降智）、IPv6 泄露、残留中转站 `OPENAI_BASE_URL`、真实 TUN 虚拟网卡（5 次重连）与三端点延迟 | macOS/Linux：[`codex-doctor.sh`](tools/codex-doctor.sh) · Win：[`codex-doctor.ps1`](tools/codex-doctor.ps1) |
 | **Codex CLI 开箱配置包** | 官方订阅直连 `config.toml` 与项目级 `AGENTS.md` 规范模板，外加 SSH `--device-auth` 登录速查 | [`codex-starter/`](codex-starter/) |
-| **全生命周期中文百科** | 免卡密图文、Session 正误对照、新号养号防降智、Codex 容量不足英文话术与 5 次重连排查、Team 拼车避坑、退款售后及 24 问 FAQ | [`docs/`](#六完整文档目录与深度阅读) |
+| **全生命周期中文百科** | 免卡密图文、Session 正误对照、干净 IP 防降智与稳号清单、Codex 容量不足英文话术与 5 次重连排查、Team 拼车避坑、退款售后及 24 问 FAQ | [`docs/`](#六完整文档目录与深度阅读) |
 
 ---
 
@@ -61,7 +61,7 @@
 | **Gemini Ultra 5x** | $99 / 月 | **¥819 / 月** | 约 ¥27.3 / 天 | — | 5x 额度 + Gemini 4 Carbon + 20 TB 云盘 + 家庭版 YouTube |
 | **Gemini Ultra 20x** | $199 / 月 | **¥1,549 / 月** | 约 ¥51.6 / 天 | — | 20x 顶配额度 + 30 TB 云盘 + 最高优先级通道 |
 
-> **Gemini 开通说明**：需使用普通个人 `@gmail.com` 账号（非 Workspace / 监护号，且当前无生效中的 Google One / Gemini 订阅、无外区家庭组或旧 Play 余额），无需交密码。**从未消费过的纯新空白 Gmail** 省去清旧卡步骤、几分钟即可直充；**有过消费记录的老号**在电脑端按步骤清空旧 Google 付款资料并导出 Cookie 提交即可自动开通（享 30 天质保）。完整 4 步准备教程见 [Gemini Pro / Ultra 5x / 20x 选购指南](https://prodclub.party/guides/gemini-pro-ultra/?utm_source=github&utm_medium=readme)。
+> **Gemini 开通说明（含 Antigravity 地区提醒）**：需使用普通个人 `@gmail.com` 账号（非 Workspace / 监护号，且当前无生效中的 Google One / Gemini 订阅、无外区家庭组或旧 Play 余额），无需交密码。**从未消费过的纯新空白 Gmail** 省去清旧卡步骤、几分钟即可直充；**有过消费记录的老号**在电脑端按步骤清空旧 Google 付款资料并导出 Cookie 提交即可自动开通（享 30 天质保）。**特别提醒**：若冲着 **Antigravity** 下单，请先确认该 Gmail 的「Google 账号服务关联地区」不在中国大陆（查看 `policies.google.com/terms` 并用免费态试登一次 Antigravity 确认无地区拦截后再充值，开通生效后不支持无理由退款）。完整 4 步准备见 [Gemini Pro / Ultra 选购指南](https://prodclub.party/guides/gemini-pro-ultra/?utm_source=github&utm_medium=readme)，对比见 [ChatGPT Plus vs Gemini Pro](https://prodclub.party/guides/chatgpt-plus-vs-gemini-pro/?utm_source=github&utm_medium=readme)。
 >
 > 不确定 ChatGPT 选哪一档？无需下载，直接打开 [**在线选型计算器 & 账号可充自检器**](https://prodclub.party/resources/plan-calculator/?utm_source=github&utm_medium=readme)（开源离线源码见 [`tools/plan-calculator.html`](tools/plan-calculator.html)）；深度对比见 [`docs/plans.md`](docs/plans.md)。
 
@@ -161,15 +161,15 @@ sequenceDiagram
 
 ## 三、3 秒判断：我的账号能不能充？
 
-下单前先对照下方决策树，避免因旧订阅未取消、iOS 宽限期或新号未养号踩坑：
+下单前先对照下方决策树，避免因旧订阅未取消、iOS 宽限期或脏 IP 踩坑（拿不准节点干净度可先测 [ProdClub 免费 IP 检测页](https://prodclub.ai/check/ip?pc=E6Q49F)）：
 
 ```mermaid
 flowchart TD
     A["开始：核对你的 ChatGPT 账号"] --> B{"是个人账号吗？"}
     B -- "否（Team / Business / Enterprise）" --> X1["暂不支持直充，请改用个人账号"]
     B -- "是（个人账号）" --> C{"当前是否有有效付费订阅？"}
-    C -- "无（免费版 Free）" --> D{"是否为刚注册不足 3 天的新号？"}
-    D -- "是" --> W1["技术可充，但强烈建议先绑 2FA、对齐时区、免费用 3–7 天防降智"]
+    C -- "无（免费版 Free）" --> D{"是否为刚注册的新号？"}
+    D -- "是" --> W1["技术可充，核心先确认出口 IP 干净稳定 + 开 TUN + 绑 2FA（光靠干等救不了脏 IP）"]
     D -- "否（成熟个人号）" --> OK1["可直接开通 Plus 或 Pro（支付宝 / USDT 均可）"]
     C -- "有：菲区 Plus 想升 Pro" --> E{"选择支付宝还是 USDT？"}
     E -- "支付宝" --> OK2["可直接覆盖升级 Pro（无论原菲区订阅在哪儿订的，升级成功后系统自动原路退差价，无需申请、无需联系客服）"]
@@ -218,11 +218,11 @@ powershell -ExecutionPolicy Bypass -File tools\codex-doctor.ps1 -Offline
 ## 五、高频排错与答疑
 
 <details>
-<summary><strong>1. 新号防降智、Codex 报「所选模型当前容量不足」或 Reconnecting 5/5 怎么办？</strong></summary>
+<summary><strong>1. 防降智、Codex 报「所选模型当前容量不足」或 Reconnecting 5/5 怎么办？</strong></summary>
 
-1. 先运行自检脚本（macOS/Linux：`bash tools/codex-doctor.sh --ip-check`；Windows：`tools\codex-doctor.ps1 -IpCheck`），排查**出口是否落在不支持地区**、**IPv6 泄露**、**系统时区偏差**、**残留中转站 `OPENAI_BASE_URL` / `OPENAI_API_KEY`** 与 **真实 TUN 网卡状态**；若更换干净节点并用无痕窗口测试仍降智，可尝试**退出登录静置 1–2 天**后再在稳定节点重登复测（有实际用户反馈周末退出两天后恢复，属个案经验）；
+1. 先运行自检脚本（macOS/Linux：`bash tools/codex-doctor.sh --ip-check`；Windows：`tools\codex-doctor.ps1 -IpCheck`）并结合官网免费的 [IP 质量检测页](https://prodclub.ai/check/ip?pc=E6Q49F)，排查**出口 IP 污染/不支持地区**、**IPv6 泄露**、**系统时区偏差**、**残留中转站 `OPENAI_BASE_URL` / `OPENAI_API_KEY`** 与 **真实 TUN 网卡状态**；若更换干净节点并用无痕窗口测试仍降智，可尝试**退出登录静置 1–2 天**后再在稳定节点重登复测（有实际用户反馈周末退出两天后恢复，属个案经验）；
 2. 若遇到 **「所选模型当前容量不足。请尝试更换模型。」**：先别急着换号或反复改密——它与个人用量耗尽、账号风控是三件不同的事。先查 `status.openai.com` 与 `/status` 并尝试换模型等待；持续复现时先在 Codex 内提交反馈保存会话 ID，再在 `help.openai.com` 分步确认账号状态并请求转人工，详看 [`docs/troubleshooting.md`](docs/troubleshooting.md)；
-3. 务必给账号绑定 **2FA 双重验证**，新号先免费版正常使用 3–7 天再开订阅，日常避免重置前突击开大量并发与接入第三方反代。
+3. 决定稳不稳的核心第一要素是**稳定、低污染的支持地区 IP + 一人独享 + 开启 2FA**（光靠免费版等 3–7 天救不了脏 IP），日常避免重置前突击开大量并发与接入第三方反代。
 </details>
 
 <details>
@@ -266,7 +266,7 @@ powershell -ExecutionPolicy Bypass -File tools\codex-doctor.ps1 -Offline
 ### 本仓库文档（`docs/`）
 - [`docs/plans.md`](docs/plans.md) — Plus 与 Pro 10x（Pro 100）/ 20x（Pro 200）/ 50x（Pro 500）深度选购、代充 vs 成品号 vs 合租、API 计费区别
 - [`docs/step-by-step.md`](docs/step-by-step.md) — 免卡密直充 5 步保姆级教程、Session 正误对照、可充账号边界、退款与开票说明
-- [`docs/troubleshooting.md`](docs/troubleshooting.md) — 新号养号防降智、Codex「容量不足」转人工 SOP、`Reconnecting 5/5` 与信用卡被拒排查
+- [`docs/troubleshooting.md`](docs/troubleshooting.md) — 干净稳定 IP 稳号清单、防降智、Codex「容量不足」转人工 SOP、`Reconnecting 5/5` 与信用卡被拒排查
 - [`docs/codex-cli.md`](docs/codex-cli.md) — Codex CLI 全平台安装、订阅直连、美国 `+1` 长效/短效接码、限额机制与 vs Claude Code 对比
 - [`docs/safety-and-renew.md`](docs/safety-and-renew.md) — 封号真相、Session 安全加固、网页 / App Store / Google Play 取消自动续费指南
 - [`docs/faq.md`](docs/faq.md) — 24 条全量高频答疑速查（含 Team 拼车、Go 对比、退款与 Gemini）
@@ -274,8 +274,8 @@ powershell -ExecutionPolicy Bypass -File tools\codex-doctor.ps1 -Offline
 
 ### 在线深度专题与工具（AI PASS · `prodclub.party`）
 - [首页与 1:1 交互购买演示](https://prodclub.party/?utm_source=github&utm_medium=readme) · [**在线档位计算器 & 可充自检器**](https://prodclub.party/resources/plan-calculator/?utm_source=github&utm_medium=readme) · [OpenAI & Codex 官方动态（含实时状态条）](https://prodclub.party/updates/?utm_source=github&utm_medium=readme)
-- [ChatGPT Pro 10x、20x、50x 怎么选](https://prodclub.party/guides/chatgpt-pro-tiers/?utm_source=github&utm_medium=readme) · [Gemini Pro / Ultra 5x / 20x 对比与准备教程](https://prodclub.party/guides/gemini-pro-ultra/?utm_source=github&utm_medium=readme) · [Plus 升级 Pro 与退差价说明](https://prodclub.party/guides/chatgpt-plus-to-pro/?utm_source=github&utm_medium=readme)
-- [Business（原 Team）vs Plus 拼车避坑](https://prodclub.party/guides/chatgpt-team-vs-plus/?utm_source=github&utm_medium=readme) · [ChatGPT Go（$8）vs Plus 区别](https://prodclub.party/guides/chatgpt-go-vs-plus/?utm_source=github&utm_medium=readme) · [退款与售后边界说明](https://prodclub.party/guides/prodclub-refund/?utm_source=github&utm_medium=readme)
+- [ChatGPT Pro 10x、20x、50x 怎么选](https://prodclub.party/guides/chatgpt-pro-tiers/?utm_source=github&utm_medium=readme) · [ChatGPT Plus vs Gemini Pro 对比](https://prodclub.party/guides/chatgpt-plus-vs-gemini-pro/?utm_source=github&utm_medium=readme) · [Gemini Pro / Ultra 5x / 20x 对比与准备教程](https://prodclub.party/guides/gemini-pro-ultra/?utm_source=github&utm_medium=readme) · [Plus 升级 Pro 与退差价说明](https://prodclub.party/guides/chatgpt-plus-to-pro/?utm_source=github&utm_medium=readme)
+- [国内注册 ChatGPT 账号与稳号清单](https://prodclub.party/guides/chatgpt-register/?utm_source=github&utm_medium=readme) · [Business（原 Team）vs Plus 拼车避坑](https://prodclub.party/guides/chatgpt-team-vs-plus/?utm_source=github&utm_medium=readme) · [ChatGPT Go（$8）vs Plus 区别](https://prodclub.party/guides/chatgpt-go-vs-plus/?utm_source=github&utm_medium=readme) · [退款与售后边界说明](https://prodclub.party/guides/prodclub-refund/?utm_source=github&utm_medium=readme)
 - [Codex CLI vs Claude Code 对比](https://prodclub.party/guides/codex-cli-vs-claude-code/?utm_source=github&utm_medium=readme) · [2026 国内怎么开通 ChatGPT Plus](https://prodclub.party/guides/china-chatgpt-plus/?utm_source=github&utm_medium=readme) · [到期续费与取消自动续费](https://prodclub.party/guides/chatgpt-renew/?utm_source=github&utm_medium=readme)
 - [企业报销与 5% 税点开票](https://prodclub.party/guides/chatgpt-invoice/?utm_source=github&utm_medium=readme) · [Codex CLI 安装与登录](https://prodclub.party/guides/codex-cli-setup/?utm_source=github&utm_medium=readme) · [Awesome Codex CLI 中文导览](https://prodclub.party/resources/awesome-codex-cli/?utm_source=github&utm_medium=readme) · [更多 AI 技术笔记](https://prodclub.party/blog/?utm_source=github&utm_medium=readme)
 

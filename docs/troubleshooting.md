@@ -12,14 +12,14 @@
 
 ---
 
-## 一、新号防风控养号清单（订阅前必看）
+## 一、新号起步与防风控稳号清单（重点是干净稳定的 IP）
 
-很多用户刚注册完 ChatGPT 账号立刻开 Plus / Pro，结果很快遇到响应变笨（降智）或高频验证码。按下面 4 条准备，能大幅降低风控概率：
+很多用户刚注册完 ChatGPT 账号立刻开 Plus / Pro 就遇到响应变笨（降智）或高频验证码。先说实话：**决定稳不稳的第一优先级是稳定、低污染的支持地区 IP 与一人独享，光靠免费版干等 3–7 天救不了脏 IP。** 按下面 4 条准备最实在：
 
-1. **避免不稳定的第三方登录方式**：如果 Google 账号本身登录环境不稳定，优先使用稳定可控的独立邮箱注册 ChatGPT。
-2. **先绑定 2FA（双重验证）**：在 ChatGPT 安全设置里开启基于 Authenticator App 的 MFA/2FA，显著提升账号可信度。
-3. **对齐系统时区与出口节点地区**：避免「电脑系统是北京时间 UTC+8，但浏览器 IP 在美西/欧洲」这种明显指纹矛盾；使用 `bash tools/codex-doctor.sh` 可一键检查当前时区状态。
-4. **先免费版正常使用 3–7 天再订阅**：新号先日常问答用几天，保持固定干净的节点环境，不要刚注册完 5 分钟就立刻大额订阅 Pro。
+1. **第一优先级：稳定、低污染的支持地区 IP**：尽量避开万人挤爆的廉价共享节点，减少高频跨国切 IP；拿不准当前出口 IP 干净度时，可先用官网免费的 [ProdClub IP 质量检测页](https://prodclub.ai/check/ip?pc=E6Q49F) 测一下，并配合 `bash tools/codex-doctor.sh --ip-check` 排查 IPv6 泄露与时区冲突。
+2. **用本人长期掌握的常用邮箱注册，避免临时或批量成品号邮箱**：Gmail、Apple ID、QQ、163、个人长期自用 Outlook 均可正常注册与直充；坚决避开一次性临时邮箱和来路不明的低价成品号（详见 [国内注册 ChatGPT 账号与稳号清单](https://prodclub.party/guides/chatgpt-register/?utm_source=github&utm_medium=docs)）。
+3. **开启 2FA 双重验证并开启 TUN 虚拟网卡**：在 ChatGPT 安全设置绑定 Authenticator App，同时代理客户端开 TUN 避免部分请求漏回直连或香港。
+4. **把“新号先用几天”当成「节点体检」**：不急着当天付费的话，先用打算长期使用的节点在免费版自然用几天——既让新号建立正常设备记录、避免刚注册 5 分钟就拉满高并发，也能提前测出这条 IP 干不干净（如果免费版就频繁弹人机验证或降智，直接换干净 IP，干等不会自动变好）。
 
 ---
 
@@ -28,6 +28,7 @@
 当你感觉模型突然回答极短、拒绝调用工具/搜索、代码能力明显下滑或频繁跳出验证挑战时，按以下顺序逐项排查：
 
 ### 第 1 步：检查网络与指纹一致性
+- 先用官网免费的 [ProdClub IP 质量检测页](https://prodclub.ai/check/ip?pc=E6Q49F) 与 `codex-doctor --ip-check` 检查当前出口 IP 干净度与地区；
 - 开启代理客户端的 **虚拟网卡模式（TUN）**，避免浏览器 WebRTC / DNS 泄露本地真实 IP；
 - 尽量使用**相对固定的住宅/干净原生节点**，避免免费公共万人骑节点，也不要一小时内跨 4–5 个国家频繁切换；
 - 调整电脑系统时区与常用节点所在地区一致。
@@ -134,5 +135,6 @@
 | **同卡/同设备触发上限** | 同一张卡或同一设备短时间多次失败重试，被 Stripe 临时拉黑 | 停止连续狂点重试（越试越锁），冷却或切换开通途径 |
 
 > 延伸阅读：
+> - [国内怎么注册 ChatGPT 个人账号？邮箱、稳定干净 IP 与 2FA 稳号清单](https://prodclub.party/guides/chatgpt-register/?utm_source=github&utm_medium=docs)
 > - [ChatGPT 降智、Codex 容量不足、登录报错与封号排查指南](https://prodclub.party/guides/chatgpt-topup-risk/?utm_source=github&utm_medium=docs#codex-capacity)
 > - [国内开通 ChatGPT Plus 信用卡被拒怎么办？主流开通方式对比](https://prodclub.party/guides/chatgpt-payment-declined/?utm_source=github&utm_medium=docs)

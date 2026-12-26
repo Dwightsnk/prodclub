@@ -309,10 +309,10 @@
       </div>
 
       <div class="field">
-        <label>4. 这个账号注册了多久？</label>
+        <label>4. 账号新旧状态</label>
         <div class="seg" data-group="age">
-          <button data-val="mature" class="is-on">已注册并正常用超过 3–7 天</button>
-          <button data-val="brand-new">刚注册的新号（&lt; 3 天）</button>
+          <button data-val="mature" class="is-on">已正常使用一段时间</button>
+          <button data-val="brand-new">刚注册的新号</button>
         </div>
       </div>
     </div>
@@ -327,6 +327,7 @@
       <ul class="notes" id="check-steps"></ul>
       <div class="cta-row">
         <a class="btn btn-primary" href="https://prodclub.ai/r/E6Q49F" target="_blank" rel="noopener noreferrer sponsored">前往核对实时报价 ↗</a>
+        <a class="btn" href="https://prodclub.ai/check/ip?pc=E6Q49F" target="_blank" rel="noopener noreferrer sponsored">免费 IP 质量检测 ↗</a>
         <a class="btn" href="https://prodclub.party/guides/chatgpt-renew/?utm_source=github&utm_medium=calculator" target="_blank" rel="noopener noreferrer">取消旧续费教程</a>
       </div>
     </div>
@@ -513,13 +514,13 @@ function renderCheck() {
     }
   } else if (state.age === 'brand-new') {
     box.classList.add('is-warn');
-    tag.textContent = '可开通 · 但建议先养号';
-    title.textContent = '技术上可以直接充，但刚注册的新号建议先养 3–7 天';
-    desc.textContent = '新注册账号立刻开通订阅更容易触发 OpenAI 风控或模型降智。若不急用，建议先按以下清单养号再开。';
+    tag.textContent = '可开通 · 先确认干净 IP';
+    title.textContent = '技术上可以直接充，但核心要确保出口 IP 稳定干净';
+    desc.textContent = '新号风控容错率比老号低，但光靠“干等几天”救不了高污染脏 IP。建议先确认节点干净稳定，有空用免费版试跑几天验证不降智再开。';
     list = [
-      '开启 2FA 双重验证（Authenticator App）。',
-      '电脑系统时区调整为与代理节点地区一致，代理客户端开启虚拟网卡（TUN）模式。',
-      '先免费版正常问答使用 3–7 天，再通过自有账号代充开通 Plus / Pro。'
+      '优先换用稳定、低污染的支持地区固定节点（可先测官网免费 IP 检测页），客户端开启虚拟网卡（TUN）避免分流漏流或频繁跨国切 IP。',
+      '顺手开启 2FA 双重验证（Authenticator App），并保持一人一号独享。',
+      '如不急用，可先在免费版自然对话几天顺带测试节点是否弹验证码，确认稳定后再通过自有账号代充开通 Plus / Pro。'
     ];
   } else {
     tag.textContent = '状态完美 · 可直接开通';

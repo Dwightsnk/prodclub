@@ -1,6 +1,6 @@
 # 全量高频问答（FAQ · 24 问速查）
 
-> 核对日期：`2026-12-25`。覆盖购买前核对、Session 安全、封号/降智、菲区与升级退差价、Codex 接码、Gemini 个人 Gmail 直充、续费退款与开票全流程。完整专题文章见在线主站 [AI PASS（prodclub.party）](https://prodclub.party/?utm_source=github&utm_medium=docs)。
+> 核对日期：`2026-12-26`。覆盖购买前核对、Session 安全、封号/降智、菲区与升级退差价、Codex 接码、Gemini 个人 Gmail 直充、续费退款与开票全流程。完整专题文章见在线主站 [AI PASS（prodclub.party）](https://prodclub.party/?utm_source=github&utm_medium=docs)。
 
 ---
 
@@ -17,8 +17,8 @@
 ### 3. 什么是 Session？交 Session 安全吗？需要发密码吗？
 **不需要密码，也不要在任何聊天窗口发送密码或 Session。** Session 是你登录 ChatGPT 后访问 `chatgpt.com/api/auth/session` 得到的一次性临时登录凭据，只提交到已付款的官方订单页用于当次开通，开通后即销毁。如需进一步安心，开通后可随时在 ChatGPT 设置里执行「退出全部设备」并重新登录。
 
-### 4. 新注册的账号可以直接开 Plus / Pro 吗？
-技术上可以，但**非常建议新号先养 3–7 天再开订阅**：绑定 2FA、对齐电脑时区与节点地区、代理开启 TUN 虚拟网卡、先用免费版正常问答几天，能大幅降低新号触发降智的概率。详见 [`troubleshooting.md`](troubleshooting.md)。
+### 4. 新注册的账号可以直接开 Plus / Pro 吗？必须先“养号 3–7 天”吗？
+技术上可以直接开通，而且**光靠干等 3–7 天救不了高污染的脏 IP**。决定稳不稳的第一优先级始终是**稳定、低污染的支持地区 IP + 客户端开启 TUN + 绑定 2FA + 一人独享**（可用官网免费的 [IP 质量检测页](https://prodclub.ai/check/ip?pc=E6Q49F) 提前测节点）。不急用的话，先用打算长期使用的干净节点在免费版自然对话几天，顺带就能验出节点是否会触发降智或频繁弹人机验证。详见 [`troubleshooting.md`](troubleshooting.md) 与 [国内注册 ChatGPT 账号与稳号清单](https://prodclub.party/guides/chatgpt-register/?utm_source=github&utm_medium=docs)。
 
 ### 5. 遇到 ChatGPT 降智、Codex 报「所选模型当前容量不足」或 `Reconnecting 5/5` 怎么办？
 先运行本仓库自检脚本 `bash tools/codex-doctor.sh --ip-check`（Windows 运行 `tools\codex-doctor.ps1 -IpCheck`）排除不支持地区、IPv6 泄露、时区偏差、残留中转站与 TUN 状态；若更换干净节点并用无痕窗口测试仍降智，可尝试主动退出登录静置 1–2 天后再在稳定节点重登复测（属实际用户个案经验）。若遇「所选模型当前容量不足」，先别急着换号或改密：先查状态页与 `/status`、换模型等待，持续复现时先在 Codex 提交反馈保存会话 ID，再在 `help.openai.com` 分步申请转人工（避免一上来只丢报错原文被 AI 机器人自动关单），完整排查与转人工 SOP 见 [`troubleshooting.md`](troubleshooting.md)。
@@ -80,7 +80,7 @@
 90% 从 Plus 升级上来的个人重度用户选 **Pro 10x（¥685.80/月）** 即可享受无 5 小时限额 + 10 倍周额度（原 5x 升级）；如果用 10x 依然周中见底，**Pro 20x（¥1,109/月）** 额度翻倍仅多 ¥423.20，单位额度性价比最高。可直接用本仓库的离线工具 [`../tools/plan-calculator.html`](../tools/plan-calculator.html) 测算。
 
 ### 20. Gemini Pro / Ultra 直充有什么门槛？和 ChatGPT 流程一样吗？
-使用普通个人 `@gmail.com` 账号即可原号直充、无需交密码（非 Workspace / 监护号，且无生效中的 Google One / Gemini 订阅、无其他地区家庭组或旧 Play 余额）。**从未消费过的纯新空白 Gmail** 几分钟即可走完；**有过消费记录的老号**开通前按指引在电脑端核对 Play 验证偏好、删除/关闭旧 Google 付款资料（留空即可，不要自己新建美区资料），并在 Chrome / Edge 加载 ProdClub 扩展一键导出 Cookie 提交即可自动开通（30 天质保）。完整 4 步图文见 [Gemini Pro / Ultra 5x / 20x 选购指南](https://prodclub.party/guides/gemini-pro-ultra/?utm_source=github&utm_medium=docs)。
+使用普通个人 `@gmail.com` 账号即可原号直充、无需交密码（非 Workspace / 监护号，且无生效中的 Google One / Gemini 订阅、无其他地区家庭组或旧 Play 余额）。**从未消费过的纯新空白 Gmail** 几分钟即可走完；**有过消费记录的老号**开通前按指引在电脑端核对 Play 验证偏好、删除/关闭旧 Google 付款资料（留空即可，不要自己新建美区资料），并在 Chrome / Edge 加载 ProdClub 扩展一键导出 Cookie 提交即可自动开通（30 天质保）。**特别提醒（冲着 Antigravity 买的必看）**：Google 后台的「账号服务关联地区」与「付款资料地区」相互独立——若老 Gmail 服务关联地区仍停在中国大陆，即便开通了 Gemini Pro / Ultra，登录 Antigravity 仍可能报地区不可用。建议付费前先看 `policies.google.com/terms` 并用免费态试登一次 Antigravity 确认无地区拦截后再充值（开通生效后不支持无理由退款）。完整教程见 [Gemini Pro / Ultra 选购指南](https://prodclub.party/guides/gemini-pro-ultra/?utm_source=github&utm_medium=docs) 与 [ChatGPT Plus vs Gemini Pro 对比](https://prodclub.party/guides/chatgpt-plus-vs-gemini-pro/?utm_source=github&utm_medium=docs)。
 
 ### 21. 选购前有疑问或下单后售后分别找谁？
 - **选购前咨询**（档位选择、优惠码 `E6Q49F`、流程核对与卡点协助）：QQ **`2079651488`**（请勿发送账号密码或 Session）；
