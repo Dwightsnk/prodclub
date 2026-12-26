@@ -10,7 +10,8 @@
 - 同步更新 `README.md`、`docs/plans.md`、`docs/step-by-step.md`、`docs/codex-cli.md`、`docs/faq.md` 与离线 [`tools/plan-calculator.html`](tools/plan-calculator.html) 的 Plus 参考价、日均折算（`¥4.30`）与 Pro 10x 差价（约 `¥557/月`）。
 
 ### 排错文档同步
-- **Codex「所选模型当前容量不足」官方直达链接与细节补全（`docs/troubleshooting.md`）**：补齐 Codex 剩余用量页（`chatgpt.com/codex/settings/usage`）、OpenAI《可疑活动提醒》、Codex 反馈与日志及联系支持 4 条官方链接，补明 AI 机器人回复正常时仍需继续、应用内反馈与帮助中心双通道提交、社区常见 4–7 天等待周期与多设备出口一致建议，并修复底部 `#codex-capacity` 锚点参数顺序。
+- **Codex「所选模型当前容量不足」官方直达链接与细节补全（`docs/troubleshooting.md`）**：补齐 Codex 剩余用量页（`chatgpt.com/codex/settings/usage`）、OpenAI《可疑活动提醒》、Codex 反馈与日志及联系支持 4 条官方链接，补明 AI 机器人回复正常时仍需继续、应用内反馈与帮助中心双通道提交、社区常见 4–7 天等待周期与多设备出口一致建议，并修复底部 `#codex-capacity` 锚点参数顺序；
+- **全仓库 ProdClub 非下单页链接统一带码（`docs/codex-cli.md`、`docs/step-by-step.md`）**：为 `prodclub.ai/download/codex` 与 `prodclub.ai/check` 补全 `?pc=E6Q49F` 归因参数。
 
 ## [2026-12-25 v2026.12.8] 同步官方 12 月 23 日新规：跨平台菲区 Plus 升级 Pro 全自动原路退差价
 
